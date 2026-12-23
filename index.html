@@ -123,7 +123,7 @@
    Đăng nhập 1 lần (cần mạng) → lưu trên máy → các lần sau dùng offline.
    LOG_URL: link Web app của apps-script.gs. Rỗng = không ghi danh sách và không đếm người dùng. */
 const GOOGLE_CLIENT_ID = '496068483901-6vqjrtcr1usct0q08d4fh3fkqdhsgqut.apps.googleusercontent.com';
-const LOG_URL = '';
+const LOG_URL = 'https://script.google.com/macros/s/AKfycbyLE6MqldMZpFTeN_HGDQeZ85QgCM8fVaSTbbbU16GN_oQqx13gqKZmdu3dhBVSt-M/exec';
 const OWNER = '11efa95936cd3f2b2821348c68d6236cf953e54af2790244a3f3e431c7590e8d'; // SHA-256 email chủ app: chỉ email này thấy số người dùng
 const store = { get(k) { try { return localStorage.getItem('colreg.' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('colreg.' + k, v); } catch (e) {} } };
 const LANG0 = store.get('lang') || 'both';
@@ -209,7 +209,7 @@ if (!gateAuth()) {
 <script src="figures.js"></script>
 <script>
 (() => {
-  const APP_VER = 'colreg-v1'; // luôn tăng cùng VERSION trong sw.js
+  const APP_VER = 'colreg-v2'; // luôn tăng cùng VERSION trong sw.js
   // Các nghị quyết sửa đổi đã nằm trong nội dung app. Cập nhật nội dung theo nghị quyết mới thì thêm số vào đây.
   const KNOWN = ['A.464(XII)', 'A.626(15)', 'A.678(16)', 'A.736(18)', 'A.910(22)', 'A.1004(25)', 'A.1085(28)'];
   const IMO_URL = 'https://www.imo.org/en/About/Conventions/Pages/COLREG.aspx';
