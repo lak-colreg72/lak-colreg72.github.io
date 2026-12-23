@@ -1,3 +1,4 @@
+/** @OnlyCurrentDoc Chỉ xin quyền với đúng Sheet này, không phải mọi Sheet trong tài khoản. */
 // Apps Script cho Google Sheet "COLREG 72 – Users"
 // Nhận thông tin đăng nhập từ app, hỏi Google xem token có thật không, rồi ghi 1 dòng vào Sheet.
 const CLIENT_ID = '496068483901-6vqjrtcr1usct0q08d4fh3fkqdhsgqut.apps.googleusercontent.com';
