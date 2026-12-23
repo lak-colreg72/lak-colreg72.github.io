@@ -71,7 +71,7 @@
   @media (max-width:480px){ #top{padding-top:calc(env(safe-area-inset-top) + 24px);padding-left:12px;padding-right:12px} main{padding:12px} .bar button span{display:none}
     .ttl{display:block} #userCount{min-height:32px!important;padding:0!important} body.own .bar h1 small{display:none} }
   @media (max-width:350px){ .bar h1 small{display:none} }
-  h2{font-size:24px;line-height:1.25;margin:0;text-wrap:balance} h3{font-size:16px;margin:24px 0 8px}
+  h2{font-size:24px;line-height:1.25;margin:0;text-wrap:balance} h3{font-size:16px;margin:24px 0 8px} h3 small{display:block;font-size:14px;font-weight:400;color:var(--fg2)}
   .sec{font-size:14px;font-weight:600;color:var(--fg2);margin:20px 0 6px}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
   .chips a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:22px;background:var(--muted);border:1px solid var(--border);color:var(--fg);text-decoration:none;font-size:15px}
@@ -181,7 +181,7 @@ const GATE_TXT = {
   en: { text: 'Sign in with your Google account once. After that the app works offline.' + (LOG_URL ? ' Your email and name are recorded so the app owner knows who uses it.' : '') + ' If sign-in fails inside Zalo or Facebook, open this link in Chrome or Safari.', offline: 'Internet is needed for the first sign-in.', fail: 'Sign-in failed. Please try again.' },
   vi: { text: 'Đăng nhập bằng tài khoản Google một lần. Sau đó app dùng được offline.' + (LOG_URL ? ' Email và tên của bạn được ghi lại để chủ app biết ai đang dùng.' : '') + ' Nếu mở từ Zalo hoặc Facebook mà không đăng nhập được, hãy mở link này bằng Chrome hoặc Safari.', offline: 'Lần đăng nhập đầu tiên cần có mạng.', fail: 'Đăng nhập không thành công. Thử lại.' }
 };
-const gateT = k => LANG0 === 'both' ? GATE_TXT.vi[k] + '\n\n' + GATE_TXT.en[k] : GATE_TXT[LANG0][k]; // chưa chọn ngôn ngữ thì hiện cả hai
+const gateT = k => LANG0 === 'both' ? GATE_TXT.en[k] + '\n\n' + GATE_TXT.vi[k] : GATE_TXT[LANG0][k]; // chưa chọn ngôn ngữ thì hiện cả hai
 function gateMsg(s, err) { const m = document.getElementById('gateMsg'); m.textContent = s || ''; m.className = err ? 'err' : ''; }
 function gateAuth() { try { return JSON.parse(store.get('auth')); } catch (e) { return null; } }
 async function sha256(s) {
@@ -264,7 +264,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
 <script src="figures.js"></script>
 <script>
 (() => {
-  const APP_VER = 'colreg-v8'; // luôn tăng cùng VERSION trong sw.js
+  const APP_VER = 'colreg-v9'; // luôn tăng cùng VERSION trong sw.js
   // Các nghị quyết sửa đổi đã nằm trong nội dung app. Cập nhật nội dung theo nghị quyết mới thì thêm số vào đây.
   const KNOWN = ['A.464(XII)', 'A.626(15)', 'A.678(16)', 'A.736(18)', 'A.910(22)', 'A.1004(25)', 'A.1085(28)'];
   const IMO_URL = 'https://www.imo.org/en/About/Conventions/Pages/COLREG.aspx';
@@ -341,7 +341,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
   const both = p => (lang !== 'vi' ? `<p lang="en">${p[0]}</p>` : '') + (lang !== 'en' ? `<p class="vi" lang="vi">${p[1]}</p>` : '');
   const title = r => lang === 'en' ? r.t[0] : r.t[1];
   const fig = f => `<figure>${f.draw(L).join('')}<figcaption><b>${L(...f.t)}</b><span>${L(...f.c)}</span></figcaption></figure>`;
-  const item = (r, cur) => `<a href="#${r.id}" ${cur === r.id ? 'aria-current="page"' : ''}><b>${short(r.id)}</b><span>${title(r)}${lang === 'both' ? `<small>${r.t[0]}</small>` : ''}</span></a>`;
+  const item = (r, cur) => `<a href="#${r.id}" ${cur === r.id ? 'aria-current="page"' : ''}><b>${short(r.id)}</b><span>${lang === 'both' ? `${r.t[0]}<small lang="vi">${r.t[1]}</small>` : title(r)}</span></a>`;
   const QUICK = [['14', 'Head-on', 'Đối hướng'], ['15', 'Crossing', 'Cắt hướng'], ['13', 'Overtaking', 'Vượt'], ['18', 'Who gives way', 'Ai nhường ai'], ['19', 'Restricted visibility', 'Tầm nhìn hạn chế'], ['9', 'Narrow channel', 'Luồng hẹp'], ['10', 'TSS', 'Phân luồng TSS'], ['6', 'Safe speed', 'Tốc độ an toàn'],
     ['figs', 'Lights and shapes', 'Đèn và dấu hiệu'], ['34', 'Whistle signals', 'Tín hiệu còi'], ['35', 'Fog signals', 'Âm hiệu sương mù'], ['A4', 'Distress', 'Cấp cứu']];
 
@@ -354,10 +354,10 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
   function drawRule(id, key) {
     const r = byId[id], i = RULES.indexOf(r), fs = FIGS.filter(f => f.rules.includes(id)), on = favs().includes(id);
     const nav = (x, w) => x ? `<a href="#${x.id}"><small>${w}</small>${name(x.id)} · ${title(x)}</a>` : '<span style="flex:1"></span>';
-    $('view').innerHTML = `<div class="head"><div><h2>${name(id)}. ${hl(title(r))}</h2>${lang === 'both' ? `<p lang="en">${hl(r.t[0])}</p>` : ''}</div>
+    $('view').innerHTML = `<div class="head"><div><h2>${name(id)}. ${hl(lang === 'both' ? r.t[0] : title(r))}</h2>${lang === 'both' ? `<p lang="vi">${hl(r.t[1])}</p>` : ''}</div>
       <button id="favBtn" aria-pressed="${on}" aria-label="${L('Bookmark', 'Đánh dấu')}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="in" d="M6 3h12v18l-6-4-6 4z"/><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
       ${fs.length ? `<div class="chips" style="margin:12px 0 4px"><a href="#${id}/figs">${L('Figures', 'Hình minh họa')} (${fs.length})</a></div>` : ''}
-      <div class="${lang}">${r.p.map(p => p[0] === 'h' ? `<h3 data-k="${p.key}">${p[1]}. ${hl(L(p[2], p[3]))}</h3>` :
+      <div class="${lang}">${r.p.map(p => p[0] === 'h' ? `<h3 data-k="${p.key}">${p[1]}. ${lang === 'both' ? `${hl(p[2])}<small lang="vi">${hl(p[3])}</small>` : hl(L(p[2], p[3]))}</h3>` :
         `<div class="p l${p[0]}" data-k="${p.key}"><i>${p[0] === 1 || p[0] === 2 ? `(${p[1]})` : p[0] === 3 ? '–' : ''}</i><div>${p[0] === 4 ? (lang !== 'vi' ? `<div lang="en">${p[2]}</div>` : '') + (lang !== 'en' ? `<div class="vi" lang="vi">${p[3]}</div>` : '') : p[2] ? both([hl(p[2]), hl(p[3])]) : ''}</div></div>`).join('')}</div>
       ${r.n ? `<div class="note">${L(...r.n)}</div>` : ''}
       ${fs.length ? `<h3 id="figsAt">${L('Figures', 'Hình minh họa')}</h3><div class="figs">${fs.map(fig).join('')}</div>` : ''}
