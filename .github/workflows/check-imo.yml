@@ -1,0 +1,25 @@
+# Mỗi thứ Hai kiểm tra IMO có sửa đổi COLREG mới không, ghi vào status.json.
+# Chạy tay: tab Actions → Check IMO → Run workflow. Nếu lỗi, GitHub gửi email cho chủ repo.
+name: Check IMO
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 check_imo.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add status.json
+          git diff --cached --quiet || (git commit -m "Kiem tra IMO" && git push)
+      # Commit của robot không tự kích hoạt GitHub Pages, nên phải yêu cầu đăng lại trang
+      - run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
