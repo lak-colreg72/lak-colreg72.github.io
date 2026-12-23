@@ -20,6 +20,10 @@
     --sea:#0B2038; --ink:#E8F0FA; --hull:#46566E; --wave:#2E5B86; --land:#6B5B3A; --zone:#9446B0; --go:#4ADE80;
     --own:#38BDF8; --oth:#FB923C; --lR:#FF4D4D; --lG:#2EE06F; --lW:#FFFFFF; --lY:#FFD23F; --blue:#1D4ED8; --orange:#FF8A1F;
     --day:#CFE2EE; --shape:#0A0A0A; --hullday:#7C93A8;
+    /* kính: nền trong, viền sáng, ánh phản chiếu ở mép */
+    --glass:rgba(12,22,46,.72); --fill:rgba(255,255,255,.08); --edge:rgba(255,255,255,.2);
+    --shine:inset 0 1px 0 rgba(255,255,255,.34), inset 0 -1px 0 rgba(255,255,255,.08), inset 0 10px 18px -12px rgba(255,255,255,.28);
+    --lift:0 10px 30px rgba(0,0,0,.42); --blur:blur(18px) saturate(1.7) brightness(.6);
   }
   /* Chế độ đêm: chỉ màu đỏ, giữ thị lực ban đêm trên buồng lái. Màu đèn trong hình đọc bằng chữ R/G/W/Y */
   body.night{
@@ -29,6 +33,7 @@
     --sea:#0d0000; --ink:#ff5a5a; --hull:#4a1212; --wave:#5a1414; --land:#2a0808; --zone:#6e1919; --go:#ff5a5a;
     --own:#ff4040; --oth:#b03030; --lR:#ff5050; --lG:#ff5050; --lW:#ff5050; --lY:#ff5050; --blue:#5c0f0f; --orange:#a02a2a;
     --day:#1d0303; --shape:#ff4d4d; --hullday:#4a1212;
+    --glass:#000; --fill:#160000; --edge:#4a0d0d; --shine:none; --lift:none; --blur:none; /* đêm: không kính, không ánh sáng thừa */
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--top,150px)} /* --top = chiều cao thanh trên, đo bằng JS */
@@ -116,6 +121,43 @@
   #gate h1{margin:0;font-size:22px} #gate p{margin:0;color:var(--fg2);line-height:1.5;white-space:pre-line}
   #gateBtn{color-scheme:light} /* nền tối làm nút Google hiện khung trắng */
   #gateMsg{min-height:1.5em;font-size:14px;white-space:pre-line} #gateMsg.err{color:var(--err)}
+  /* ---------- Liquid glass: chỉ cho thanh trên, nút và hộp thoại. Chữ luật nằm trên nền rõ ---------- */
+  body:not(.night)::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(60vmax 50vmax at 0% 0%,#0c3a5e 0%,transparent 70%),radial-gradient(55vmax 50vmax at 105% 35%,#33205f 0%,transparent 70%),radial-gradient(60vmax 45vmax at 20% 110%,#0b4540 0%,transparent 70%)}
+  #top{background:linear-gradient(var(--bg),transparent);border-bottom:0}
+  #top > div,dialog,#gate .box{background:var(--glass);border:1px solid var(--edge);border-radius:28px;box-shadow:var(--shine),var(--lift);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+  #top > div{padding:10px}
+  button,input,.chips a,#homeBtn,.nav a{background:var(--fill);border-color:var(--edge);border-radius:22px;box-shadow:var(--shine)}
+  .nav a,.note{border-radius:18px} .note{background:var(--fill);border-color:var(--edge)}
+  .list a,.res a,.p{border-radius:14px} .list a:hover,.list a[aria-current],.res a:hover,.p.hit{background:var(--fill)}
+  .primary{background:var(--accent);border-color:var(--accent)}
+  @media (prefers-reduced-motion:no-preference){button,.chips a,#homeBtn,.nav a{transition:transform .18s ease-out,border-color .18s} button:active,.chips a:active,#homeBtn:active,.nav a:active{transform:scale(.96)}}
+  @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){body:not(.night){--glass:#0E1223;--fill:#1A1E2F;--edge:#5b6b84;--blur:none;--shine:none} body:not(.night)::before{display:none}}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){body:not(.night){--glass:#0E1223}}
+
+  /* Lucian UX/UI Prompt #001 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#001
+     Lấy phần mặt kính, vệt sáng dạng vòm và cú nhún khi bấm; bỏ quầng trôi, tự nhấp nhô, hút theo chuột */
+  body{--ux-ease:cubic-bezier(.2,.8,.2,1);--ux-spring:cubic-bezier(.34,1.45,.64,1)}
+  body:not(.night) :is(#top button,dialog button,.chips a,#homeBtn,#favBtn){position:relative;isolation:isolate;border-color:transparent;background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.03) 55%,rgba(255,255,255,.1));
+    box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -12px 20px -14px rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.16),0 3px 8px -4px rgba(0,0,0,.75)}
+  body:not(.night) :is(#top button,dialog button,.chips a,#homeBtn,#favBtn)::before{content:"";position:absolute;z-index:-1;left:9%;right:9%;top:7%;height:42%;border-radius:999px;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0))}
+  @media (prefers-reduced-motion:no-preference){
+    :is(#top button,dialog button,.chips a,#homeBtn,#favBtn){transition:transform .55s var(--ux-spring)}
+    :is(#top button,dialog button,.chips a,#homeBtn,#favBtn):active{transform:scale(1.03,.92)}
+  }
+  @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){body:not(.night) :is(#top button,dialog button,.chips a,#homeBtn,#favBtn){background:var(--fill);border-color:var(--edge);box-shadow:none} body:not(.night) :is(#top button,dialog button,.chips a,#homeBtn,#favBtn)::before{display:none}}
+
+  /* Lucian UX/UI Prompt #012 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#012
+     Lấy phần màu đổ xuống dải ruy băng và cú nảy; bỏ pháo giấy, số đếm */
+  #favBtn[aria-pressed="true"] svg{fill:none}
+  #favBtn .in{fill:currentColor;stroke:none;clip-path:inset(0 0 100% 0)} #favBtn[aria-pressed="true"] .in{clip-path:inset(0)}
+  @media (prefers-reduced-motion:no-preference){#favBtn .in{transition:clip-path .55s cubic-bezier(.6,0,.3,1)} #favBtn.pop svg{animation:fav-drop .7s var(--ux-ease)}}
+  @keyframes fav-drop{0%{transform:translateY(0)}30%{transform:translateY(7px) scaleY(.9)}60%{transform:translateY(-5px)}100%{transform:none}}
+
+  /* Lucian UX/UI Prompt #212 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#212
+     Chỉ ẩn trên màn hình hẹp; màn hình rộng còn cột mục lục bám theo thanh trên */
+  @media (max-width:899px){body.hidebar #top{transform:translateY(-110%)}}
+  @media (prefers-reduced-motion:no-preference){#top{transition:transform .38s cubic-bezier(.2,.8,.2,1)}}
 </style>
 </head>
 <body>
@@ -222,7 +264,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
 <script src="figures.js"></script>
 <script>
 (() => {
-  const APP_VER = 'colreg-v7'; // luôn tăng cùng VERSION trong sw.js
+  const APP_VER = 'colreg-v8'; // luôn tăng cùng VERSION trong sw.js
   // Các nghị quyết sửa đổi đã nằm trong nội dung app. Cập nhật nội dung theo nghị quyết mới thì thêm số vào đây.
   const KNOWN = ['A.464(XII)', 'A.626(15)', 'A.678(16)', 'A.736(18)', 'A.910(22)', 'A.1004(25)', 'A.1085(28)'];
   const IMO_URL = 'https://www.imo.org/en/About/Conventions/Pages/COLREG.aspx';
@@ -313,14 +355,14 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
     const r = byId[id], i = RULES.indexOf(r), fs = FIGS.filter(f => f.rules.includes(id)), on = favs().includes(id);
     const nav = (x, w) => x ? `<a href="#${x.id}"><small>${w}</small>${name(x.id)} · ${title(x)}</a>` : '<span style="flex:1"></span>';
     $('view').innerHTML = `<div class="head"><div><h2>${name(id)}. ${hl(title(r))}</h2>${lang === 'both' ? `<p lang="en">${hl(r.t[0])}</p>` : ''}</div>
-      <button id="favBtn" aria-pressed="${on}" aria-label="${L('Bookmark', 'Đánh dấu')}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
+      <button id="favBtn" aria-pressed="${on}" aria-label="${L('Bookmark', 'Đánh dấu')}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="in" d="M6 3h12v18l-6-4-6 4z"/><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
       ${fs.length ? `<div class="chips" style="margin:12px 0 4px"><a href="#${id}/figs">${L('Figures', 'Hình minh họa')} (${fs.length})</a></div>` : ''}
       <div class="${lang}">${r.p.map(p => p[0] === 'h' ? `<h3 data-k="${p.key}">${p[1]}. ${hl(L(p[2], p[3]))}</h3>` :
         `<div class="p l${p[0]}" data-k="${p.key}"><i>${p[0] === 1 || p[0] === 2 ? `(${p[1]})` : p[0] === 3 ? '–' : ''}</i><div>${p[0] === 4 ? (lang !== 'vi' ? `<div lang="en">${p[2]}</div>` : '') + (lang !== 'en' ? `<div class="vi" lang="vi">${p[3]}</div>` : '') : p[2] ? both([hl(p[2]), hl(p[3])]) : ''}</div></div>`).join('')}</div>
       ${r.n ? `<div class="note">${L(...r.n)}</div>` : ''}
       ${fs.length ? `<h3 id="figsAt">${L('Figures', 'Hình minh họa')}</h3><div class="figs">${fs.map(fig).join('')}</div>` : ''}
       <div class="nav">${nav(RULES[i - 1], L('Previous', 'Trước'))}${nav(RULES[i + 1], L('Next', 'Sau'))}</div>`;
-    $('favBtn').onclick = () => { const f = favs(); store.set('fav', JSON.stringify(f.includes(id) ? f.filter(x => x !== id) : [...f, id])); const k = !f.includes(id); $('favBtn').setAttribute('aria-pressed', k); drawSide(id); };
+    $('favBtn').onclick = () => { const f = favs(); store.set('fav', JSON.stringify(f.includes(id) ? f.filter(x => x !== id) : [...f, id])); const k = !f.includes(id); $('favBtn').setAttribute('aria-pressed', k); $('favBtn').classList.toggle('pop', k); drawSide(id); };
     if (!key) return scrollTo({ top: 0, behavior: 'instant' });
     const el = key === 'figs' ? $('figsAt') : [...$('view').querySelectorAll('[data-k]')].find(e => e.dataset.k === key);
     if (el) { // khoản dài hơn nửa màn hình: đặt đầu khoản ngay dưới thanh trên
@@ -348,8 +390,20 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
         : s.titles.length ? '' : `<p>${L('Nothing found. Try a rule number (19, 18d) or another word.', 'Không tìm thấy. Thử số Rule (19, 18d) hoặc từ khác.')}</p>`);
     scrollTo({ top: 0, behavior: 'instant' });
   }
+  // Cuộn xuống thì ẩn thanh trên, cuộn lên một chút thì hiện lại (Lucian #212). Đang gõ tìm hoặc app tự nhảy tới khoản thì luôn hiện.
+  let lastY = 0, acc = 0, quiet = 0;
+  function showBar() { quiet = performance.now() + 300; acc = 0; document.body.classList.remove('hidebar'); }
+  addEventListener('scroll', () => {
+    const y = scrollY, d = y - lastY; lastY = y;
+    if (performance.now() < quiet) return;
+    acc = (d > 0) === (acc > 0) ? acc + d : d;
+    if (y < 60 || acc < -6 || $('top').contains(document.activeElement)) document.body.classList.remove('hidebar');
+    else if (acc > 8) document.body.classList.add('hidebar');
+  }, { passive: true });
+  $('top').addEventListener('focusin', showBar);
   const hash = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; } };
   function route() {
+    showBar();
     const h = hash(), q = h.startsWith('q=') ? h.slice(2) : '', [id, ...k] = h.split('/');
     document.body.classList.toggle('open', !!(q || id));
     if (q) return drawResults(q);
