@@ -107,6 +107,7 @@
   #gate .box{max-width:380px;width:100%;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
   #gate .logo{width:64px;height:64px;border-radius:18px} #gate .logo svg{width:52px;height:43px}
   #gate h1{margin:0;font-size:22px} #gate p{margin:0;color:var(--fg2);line-height:1.5}
+  #gateBtn{color-scheme:light} /* nền tối làm nút Google hiện khung trắng */
   #gateMsg{min-height:1.5em;font-size:14px} #gateMsg.err{color:var(--err)}
 </style>
 </head>
@@ -209,7 +210,7 @@ if (!gateAuth()) {
 <script src="figures.js"></script>
 <script>
 (() => {
-  const APP_VER = 'colreg-v2'; // luôn tăng cùng VERSION trong sw.js
+  const APP_VER = 'colreg-v3'; // luôn tăng cùng VERSION trong sw.js
   // Các nghị quyết sửa đổi đã nằm trong nội dung app. Cập nhật nội dung theo nghị quyết mới thì thêm số vào đây.
   const KNOWN = ['A.464(XII)', 'A.626(15)', 'A.678(16)', 'A.736(18)', 'A.910(22)', 'A.1004(25)', 'A.1085(28)'];
   const IMO_URL = 'https://www.imo.org/en/About/Conventions/Pages/COLREG.aspx';
