@@ -17,21 +17,21 @@
     --mono: ui-monospace, "Cascadia Mono", "Consolas", "Roboto Mono", monospace;
     --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     /* màu trong hình */
-    --sea:#0B2038; --ink:#E8F0FA; --hull:#46566E; --wave:#2E5B86; --land:#6B5B3A; --zone:#A855C7; --go:#4ADE80;
+    --sea:#0B2038; --ink:#E8F0FA; --hull:#46566E; --wave:#2E5B86; --land:#6B5B3A; --zone:#9446B0; --go:#4ADE80;
     --own:#38BDF8; --oth:#FB923C; --lR:#FF4D4D; --lG:#2EE06F; --lW:#FFFFFF; --lY:#FFD23F; --blue:#1D4ED8; --orange:#FF8A1F;
     --day:#CFE2EE; --shape:#0A0A0A; --hullday:#7C93A8;
   }
   /* Chế độ đêm: chỉ màu đỏ, giữ thị lực ban đêm trên buồng lái. Màu đèn trong hình đọc bằng chữ R/G/W/Y */
   body.night{
     --bg:#000; --card:#0a0000; --muted:#160000; --border:#4a0d0d;
-    --fg:#ff4d4d; --fg2:#cc4040; --accent:#ff3030; --accent-fg:#000;
+    --fg:#ff4d4d; --fg2:#dd4646; --accent:#ff3030; --accent-fg:#000;
     --warn:#ff6a3d; --err:#ff2020; --ring:#ff4d4d; --mark:#5c0f0f; --mark-fg:#ff8080;
-    --sea:#0d0000; --ink:#ff5a5a; --hull:#4a1212; --wave:#5a1414; --land:#2a0808; --zone:#8a2020; --go:#ff5a5a;
-    --own:#ff4040; --oth:#7a1c1c; --lR:#ff5050; --lG:#ff5050; --lW:#ff5050; --lY:#ff5050; --blue:#5c0f0f; --orange:#a02a2a;
+    --sea:#0d0000; --ink:#ff5a5a; --hull:#4a1212; --wave:#5a1414; --land:#2a0808; --zone:#6e1919; --go:#ff5a5a;
+    --own:#ff4040; --oth:#b03030; --lR:#ff5050; --lG:#ff5050; --lW:#ff5050; --lY:#ff5050; --blue:#5c0f0f; --orange:#a02a2a;
     --day:#1d0303; --shape:#ff4d4d; --hullday:#4a1212;
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--top,150px)} /* --top = chiều cao thanh trên, đo bằng JS */
   body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--sans);
        padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
   button,input{font:inherit;color:var(--fg);background:var(--muted);border:1px solid var(--border);border-radius:8px;min-height:44px;padding:8px 12px}
@@ -44,7 +44,8 @@
   #top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--border);padding:calc(env(safe-area-inset-top) + 10px) 16px 10px}
   #top > div{max-width:1200px;margin:0 auto}
   .bar{display:flex;align-items:center;gap:8px}
-  .bar h1{font-size:18px;line-height:1.2;margin:0;flex:1;min-width:0}
+  .ttl{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between}
+  .bar h1{font-size:18px;line-height:1.2;margin:0;min-width:0}
   .bar h1 a{color:inherit;text-decoration:none}
   .bar h1 small{display:block;font-size:12px;color:var(--fg2);font-weight:400}
   .logo{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,var(--muted),var(--bg));color:var(--accent);border:1px solid var(--border)}
@@ -59,10 +60,12 @@
   main{max-width:1200px;margin:0 auto;padding:16px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
   @media (min-width:900px){
     main{grid-template-columns:340px minmax(0,1fr);align-items:start}
-    #side{position:sticky;top:132px;max-height:calc(100vh - 148px);overflow:auto;padding:4px 8px 4px 4px}
+    #side{position:sticky;top:var(--top,132px);max-height:calc(100vh - var(--top,132px) - 16px);overflow:auto;padding:4px 8px 4px 4px}
   }
   @media (max-width:899px){ body.open #side{display:none} body:not(.open) #view{display:none} }
-  @media (max-width:480px){ #top{padding-top:calc(env(safe-area-inset-top) + 24px);padding-left:12px;padding-right:12px} main{padding:12px} .bar button span{display:none} }
+  @media (max-width:480px){ #top{padding-top:calc(env(safe-area-inset-top) + 24px);padding-left:12px;padding-right:12px} main{padding:12px} .bar button span{display:none}
+    .ttl{display:block} #userCount{min-height:32px!important;padding:0!important} body.own .bar h1 small{display:none} }
+  @media (max-width:350px){ .bar h1 small{display:none} }
   h2{font-size:24px;line-height:1.25;margin:0;text-wrap:balance} h3{font-size:16px;margin:24px 0 8px}
   .sec{font-size:14px;font-weight:600;color:var(--fg2);margin:20px 0 6px}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -75,7 +78,7 @@
   .head{display:flex;gap:12px;align-items:flex-start}
   .head > div{flex:1;min-width:0} .head p{margin:2px 0 0;color:var(--fg2)}
   #favBtn[aria-pressed="true"]{color:var(--warn);border-color:var(--warn)} #favBtn[aria-pressed="true"] svg{fill:currentColor}
-  .p{display:flex;gap:10px;padding:8px 6px;border-radius:8px;scroll-margin-top:150px}
+  .p{display:flex;gap:10px;padding:8px 6px;border-radius:8px}
   .p > i{flex:none;min-width:30px;font-style:normal;font-family:var(--mono);font-size:14px;line-height:1.75;color:var(--accent)}
   .p > div{min-width:0;flex:1;max-width:72ch} .p p{margin:0}
   .l2{margin-left:26px} .l3{margin-left:52px}
@@ -89,7 +92,7 @@
   .figs{display:grid;gap:20px 16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
   figure{margin:0} figure svg{display:block;width:100%;height:auto;max-width:420px} figure svg + svg{margin-top:6px}
   figure svg text{font-family:var(--sans)}
-  figcaption{font-size:14px;margin-top:6px;max-width:420px} figcaption span{display:block;color:var(--fg2)}
+  figcaption{font-size:14px;margin-top:6px;max-width:420px} figcaption span{display:block;color:var(--fg2)} figcaption > a{display:inline-block;padding:11px 0;margin:-11px 0}
   .nav{display:flex;gap:8px;margin-top:24px} .nav a{flex:1;min-height:48px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;text-decoration:none;color:var(--fg);font-size:14px}
   .nav a small{display:block;color:var(--fg2)} .nav a:last-child{text-align:right}
   .res a{display:block;padding:10px 8px;border-radius:8px;color:var(--fg);text-decoration:none} .res a:hover{background:var(--muted)}
@@ -110,9 +113,9 @@
   body.locked #gate{display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px}
   #gate .box{max-width:380px;width:100%;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
   #gate .logo{width:64px;height:64px;border-radius:18px} #gate .logo svg{width:52px;height:43px}
-  #gate h1{margin:0;font-size:22px} #gate p{margin:0;color:var(--fg2);line-height:1.5}
+  #gate h1{margin:0;font-size:22px} #gate p{margin:0;color:var(--fg2);line-height:1.5;white-space:pre-line}
   #gateBtn{color-scheme:light} /* nền tối làm nút Google hiện khung trắng */
-  #gateMsg{min-height:1.5em;font-size:14px} #gateMsg.err{color:var(--err)}
+  #gateMsg{min-height:1.5em;font-size:14px;white-space:pre-line} #gateMsg.err{color:var(--err)}
 </style>
 </head>
 <body>
@@ -133,16 +136,17 @@ const OWNER = '11efa95936cd3f2b2821348c68d6236cf953e54af2790244a3f3e431c7590e8d'
 const store = { get(k) { try { return localStorage.getItem('colreg.' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('colreg.' + k, v); } catch (e) {} } };
 const LANG0 = store.get('lang') || 'both';
 const GATE_TXT = {
-  en: { text: 'Sign in with your Google account once. After that the app works offline.' + (LOG_URL ? ' Your email and name are recorded so the app owner knows who uses it.' : ''), offline: 'Internet is needed for the first sign-in.', fail: 'Sign-in failed. Please try again.' },
-  vi: { text: 'Đăng nhập bằng tài khoản Google một lần. Sau đó app dùng được offline.' + (LOG_URL ? ' Email và tên của bạn được ghi lại để chủ app biết ai đang dùng.' : ''), offline: 'Lần đăng nhập đầu tiên cần có mạng.', fail: 'Đăng nhập không thành công. Thử lại.' }
+  en: { text: 'Sign in with your Google account once. After that the app works offline.' + (LOG_URL ? ' Your email and name are recorded so the app owner knows who uses it.' : '') + ' If sign-in fails inside Zalo or Facebook, open this link in Chrome or Safari.', offline: 'Internet is needed for the first sign-in.', fail: 'Sign-in failed. Please try again.' },
+  vi: { text: 'Đăng nhập bằng tài khoản Google một lần. Sau đó app dùng được offline.' + (LOG_URL ? ' Email và tên của bạn được ghi lại để chủ app biết ai đang dùng.' : '') + ' Nếu mở từ Zalo hoặc Facebook mà không đăng nhập được, hãy mở link này bằng Chrome hoặc Safari.', offline: 'Lần đăng nhập đầu tiên cần có mạng.', fail: 'Đăng nhập không thành công. Thử lại.' }
 };
-const gateT = GATE_TXT[LANG0 === 'en' ? 'en' : 'vi'];
+const gateT = k => LANG0 === 'both' ? GATE_TXT.vi[k] + '\n\n' + GATE_TXT.en[k] : GATE_TXT[LANG0][k]; // chưa chọn ngôn ngữ thì hiện cả hai
 function gateMsg(s, err) { const m = document.getElementById('gateMsg'); m.textContent = s || ''; m.className = err ? 'err' : ''; }
 function gateAuth() { try { return JSON.parse(store.get('auth')); } catch (e) { return null; } }
 async function sha256(s) {
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 }
+const post = b => fetch(LOG_URL, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(b) }).then(r => r.text());
 // Google gọi hàm này sau khi đăng nhập; credential là ID token (JWT)
 function gateCredential(resp) {
   try {
@@ -150,11 +154,11 @@ function gateCredential(resp) {
     const c = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(p), ch => ch.charCodeAt(0))));
     if (c.aud !== GOOGLE_CLIENT_ID || !/^(https:\/\/)?accounts\.google\.com$/.test(c.iss) || !c.email || c.email_verified === false) throw 0;
     store.set('auth', JSON.stringify({ email: c.email.toLowerCase(), name: c.name || '', t: Date.now() }));
-    if (LOG_URL) fetch(LOG_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, // gửi kèm token để Apps Script tự kiểm tra với Google
-      body: JSON.stringify({ credential: resp.credential, lang: LANG0, ua: navigator.userAgent }) }).catch(() => {});
+    // gửi kèm token để Apps Script tự kiểm tra với Google; riêng chủ app được trả về khóa để xem số người dùng
+    if (LOG_URL) post({ credential: resp.credential, lang: LANG0, ua: navigator.userAgent }).then(s => { if (s.startsWith('key:')) { store.set('key', s.slice(4)); showUserCount(); } }).catch(() => {});
     document.body.classList.remove('locked');
     showUserCount();
-  } catch (e) { gateMsg(gateT.fail, true); }
+  } catch (e) { gateMsg(gateT('fail'), true); }
 }
 // Số người đã đăng nhập, chỉ hiện cho chủ app. Offline thì hiện số lấy được lần trước.
 async function showUserCount() {
@@ -162,41 +166,42 @@ async function showUserCount() {
     const a = gateAuth();
     if (!LOG_URL || !a || await sha256(a.email) !== OWNER) return;
     const el = document.getElementById('userCount');
-    const put = n => { el.querySelector('b').textContent = n; el.title = 'Số người đã đăng nhập – bấm để mở danh sách'; el.hidden = false; };
-    if (store.get('userCount')) put(store.get('userCount'));
-    if (!navigator.onLine) return;
-    const r = await (await fetch(LOG_URL, { cache: 'no-store' })).json();
+    const put = n => { el.querySelector('b').textContent = n; document.body.classList.add('own'); el.title = 'Số người đã đăng nhập – bấm để mở danh sách'; el.hidden = false; };
+    put(store.get('userCount') || '?');
+    if (!navigator.onLine || !store.get('key')) return;
+    const r = JSON.parse(await post({ key: store.get('key') }));
     if (Number.isFinite(r.users)) { put(r.users); store.set('userCount', r.users); }
   } catch (e) {} // mất mạng → giữ nguyên
 }
 addEventListener('DOMContentLoaded', showUserCount);
 function gateLoad() {
-  if (!navigator.onLine) return gateMsg(gateT.offline, true);
+  if (!navigator.onLine) return gateMsg(gateT('offline'), true);
   gateMsg('');
   const s = document.createElement('script');
   s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
   s.onload = () => {
     google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: gateCredential });
-    google.accounts.id.renderButton(document.getElementById('gateBtn'), { theme: 'filled_black', size: 'large', shape: 'pill', text: 'signin_with', locale: LANG0 === 'en' ? 'en' : 'vi' });
+    google.accounts.id.renderButton(document.getElementById('gateBtn'), { theme: 'filled_black', size: 'large', shape: 'pill', text: 'signin_with', ...(LANG0 !== 'both' && { locale: LANG0 }) });
   };
-  s.onerror = () => gateMsg(gateT.offline, true);
+  s.onerror = () => gateMsg(gateT('offline'), true);
   document.head.appendChild(s);
 }
-if (!gateAuth()) {
+function gateOpen() {
   document.body.classList.add('locked');
-  document.getElementById('gateText').textContent = gateT.text;
+  document.getElementById('gateText').textContent = gateT('text');
   gateLoad();
-  addEventListener('online', () => { if (document.body.classList.contains('locked') && !window.google) gateLoad(); });
 }
+if (!gateAuth()) gateOpen();
+addEventListener('online', () => { if (document.body.classList.contains('locked') && !window.google) gateLoad(); });
 </script>
 
 <div id="top"><div>
   <div class="bar">
     <i class="logo" aria-hidden="true"><svg viewBox="0 0 58 48"><path d="M7 5v37h30V5"/><circle cx="22.5" cy="28" r="6.5"/><path d="M29 21.5v13M37 25l12-20M40.5 19.5 53 42"/></svg></i>
     <a id="homeBtn" href="#"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></svg></a>
-    <h1><a href="#">COLREG 72<small id="sub"></small></a></h1>
+    <div class="ttl"><h1><a href="#">COLREG 72<small id="sub"></small></a></h1>
     <!-- Bấm vào mở Google Sheet. Sheet để riêng tư nên người khác có link cũng không xem được -->
-    <a id="userCount" href="https://docs.google.com/spreadsheets/d/1R21Cyd3z4wDfRqKKc6LoBbRguS2LFksnUsvaxjPAnw4/edit" target="_blank" rel="noopener" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg><b></b></a>
+    <a id="userCount" href="https://docs.google.com/spreadsheets/d/1R21Cyd3z4wDfRqKKc6LoBbRguS2LFksnUsvaxjPAnw4/edit" target="_blank" rel="noopener" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg><b></b></a></div>
     <button id="langBtn"></button>
     <button id="nightBtn" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     <button id="updBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4L3 10M4 13a8 8 0 0 0 14.3 4L21 14M3 4v6h6M21 20v-6h-6"/></svg> <span>Update</span></button>
@@ -217,7 +222,7 @@ if (!gateAuth()) {
 <script src="figures.js"></script>
 <script>
 (() => {
-  const APP_VER = 'colreg-v6'; // luôn tăng cùng VERSION trong sw.js
+  const APP_VER = 'colreg-v7'; // luôn tăng cùng VERSION trong sw.js
   // Các nghị quyết sửa đổi đã nằm trong nội dung app. Cập nhật nội dung theo nghị quyết mới thì thêm số vào đây.
   const KNOWN = ['A.464(XII)', 'A.626(15)', 'A.678(16)', 'A.736(18)', 'A.910(22)', 'A.1004(25)', 'A.1085(28)'];
   const IMO_URL = 'https://www.imo.org/en/About/Conventions/Pages/COLREG.aspx';
@@ -230,13 +235,22 @@ if (!gateAuth()) {
   const short = id => id[0] === 'A' ? ROM[id[1]] : id;
   const favs = () => { try { return JSON.parse(store.get('fav')) || []; } catch (e) { return []; } };
 
-  /* ---------- Tìm kiếm: bỏ dấu, giữ nguyên độ dài chuỗi để tô sáng đúng chỗ ---------- */
+  /* ---------- Tìm kiếm ----------
+     Gõ có dấu thì tìm đúng dấu ("còi" không ra "coi"), gõ không dấu thì bỏ dấu cả hai bên. Độ dài chuỗi giữ nguyên để tô sáng đúng chỗ. */
   const norm = s => [...s.normalize('NFC')].map(c => { const b = c.normalize('NFD')[0].toLowerCase(); return b === 'đ' ? 'd' : b.length === c.length ? b : c; }).join('');
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  let terms = [];
+  const low = s => s.normalize('NFC').toLowerCase(), isW = c => !!c && /[\p{L}\d]/u.test(c);
+  let terms = []; // mỗi từ khóa: { t, m }, m = 2 nguyên từ, 1 đầu từ, 0 bất kỳ chỗ nào
+  function at(s, { t, m }, one) { // các vị trí của từ khóa trong s
+    const x = norm(t) === t ? norm(s) : low(s), o = [];
+    for (let i = x.indexOf(t); i >= 0; i = x.indexOf(t, i + 1)) if ((m < 1 || !isW(x[i - 1])) && (m < 2 || !isW(x[i + t.length]))) { o.push(i); if (one) break; }
+    return o;
+  }
+  const has = (s, k) => at(s, k, true).length > 0;
   function hl(s) { // tô sáng từ khóa + nối link tới Rule/Annex được dẫn chiếu
-    const n = norm(s), cut = []; // [đầu, cuối, thẻ mở, thẻ đóng]
-    for (const t of terms) for (let i = n.indexOf(t); i >= 0; i = n.indexOf(t, i + t.length)) if (!cut.some(c => i < c[1] && i + t.length > c[0])) cut.push([i, i + t.length, '<mark>', '</mark>']);
+    const cut = []; // [đầu, cuối, thẻ mở, thẻ đóng]
+    for (const k of terms) for (const i of at(s, k)) if (!cut.some(c => i < c[1] && i + k.t.length > c[0])) cut.push([i, i + k.t.length, '<mark>', '</mark>']);
+    for (const m of s.matchAll(/Rules? \d+(?:, \d+)* (?:and|và) \d+/g)) for (const d of m[0].matchAll(/\d+/g)) { const a = m.index + d.index, b = a + d[0].length; if (byId[d[0]] && !cut.some(c => a < c[1] && b > c[0])) cut.push([a, b, `<a href="#${d[0]}">`, '</a>']); }
     for (const m of s.matchAll(/Rule (\d+)(?:\(([a-z])\))?|Annex (IV|III|II|I)\b/g)) {
       const id = m[1] || 'A' + { I: 1, II: 2, III: 3, IV: 4 }[m[3]], a = m.index, b = a + m[0].length;
       if (byId[id] && !cut.some(c => a < c[1] && b > c[0])) cut.push([a, b, `<a href="#${id}${m[2] ? '/' + m[2] : ''}">`, '</a>']);
@@ -255,20 +269,30 @@ if (!gateAuth()) {
       else if (p[0] === 2) p.key = sec + a + '/' + p[1];
       else p.key = (sec + a || '0') + '-' + n++;
       p.ref = name(r.id) + (sec ? ' §' + sec.slice(0, -1) : '') + (a && p[0] !== 'h' && p[0] !== 0 ? `(${a})` : '') + (p[0] === 2 ? `(${p[1]})` : '');
-      if (p[0] !== 4) INDEX.push({ r, p, n: norm(p[2] + ' ' + p[3]) });
+      if (p[0] !== 4) INDEX.push({ r, p, s: p[2] + ' ' + p[3] });
     }
   }
+  const TITLES = RULES.map(r => ({ r, s: r.t.join(' ') + ' ' + FIGS.filter(f => f.rules[0] === r.id).map(f => f.t.join(' ')).join(' ') }));
+  // Chọn cách khớp chặt nhất mà vẫn có kết quả
+  function pick(t) {
+    const n = norm(t), L = n !== t ? [[t, 2], [t, 1], [n, 2], [n, 1]] : /^\d/.test(t) ? [[t, 2], [t, 1]] : t.length < 4 ? [[t, 1], [t, 0]] : [[t, 0]];
+    for (const [t, m] of L) if ([...INDEX, ...TITLES].some(x => has(x.s, { t, m }))) return { t, m };
+    return { t, m: 2 };
+  }
   function search(q) {
-    const s = norm(q).trim().replace(/\s+/g, ' ');
-    const m = s.match(/^(?:rule|quy tac|dieu|r)?\s*(\d{1,2})\s*\(?([a-z])?\)?\s*(?:\((\w+)\))?$/);
-    if (m && byId[m[1]]) return { rule: m[1] + (m[2] ? '/' + m[2] + (m[3] ? '/' + m[3] : '') : '') };
+    const l = low(q).trim().replace(/\s+/g, ' ').replace(/maneuver/g, 'manoeuvr').replace(/look ?out/g, 'look-out').replace(/(\d),(\d)/g, '$1.$2'), s = norm(l);
+    if (!l) return { titles: [], hits: [], ts: [] };
+    const m = s.match(/^(?:rule|quy tac|dieu|r)?\s*(\d{1,2})\s*\(?([a-z])?\)?\s*\(?([ivx]+)?\)?$/);
+    const k = m && [m[2], m[3]].filter(Boolean).join('/');
+    if (m && byId[m[1]] && (!k || byId[m[1]].p.some(p => p.key === k))) return { rule: m[1] + (k ? '/' + k : '') }; // "50 m", "12 m" không phải số Rule
     const an = s.match(/^(?:annex|phu luc)\s*(iv|iii|ii|i|[1-4])$/);
     if (an) return { rule: 'A' + ({ i: 1, ii: 2, iii: 3, iv: 4 }[an[1]] || an[1]) };
-    const t = s.split(' ').filter(Boolean), ts = [s, ...(t.length > 1 ? t : [])];
-    const titles = RULES.filter(r => { const x = norm(r.t.join(' ') + ' ' + FIGS.filter(f => f.rules[0] === r.id).map(f => f.t.join(' ')).join(' ')); return t.every(w => x.includes(w)); });
-    // khoản chứa đúng cả cụm xếp trước, rồi đến khoản chứa đủ các từ
-    const hits = INDEX.filter(x => t.every(w => x.n.includes(w))).sort((a, b) => b.n.includes(s) - a.n.includes(s));
-    return { titles, hits, ts: hits.some(x => x.n.includes(s)) ? [s] : ts };
+    const ks = l.split(' ').map(pick), all = { t: ks.map(k => k.t).join(' '), m: 0 }; // all = cả cụm từ
+    const ok = x => ks.every(k => has(x.s, k)), rank = x => (has(x.s, all) ? 100 : 0) + ks.filter(k => has(x.s, { t: k.t, m: 2 })).length;
+    const titles = TITLES.filter(ok).map(x => x.r);
+    // khoản chứa đúng cả cụm xếp trước, rồi đến khoản có nhiều từ khớp nguyên từ hơn
+    const hits = INDEX.filter(ok).map(x => ({ ...x, k: rank(x) })).sort((a, b) => b.k - a.k);
+    return { titles, hits, ts: ks.length > 1 && hits.some(x => x.k >= 100) ? [all] : ks };
   }
 
   /* ---------- Vẽ màn hình ---------- */
@@ -294,16 +318,19 @@ if (!gateAuth()) {
       <div class="${lang}">${r.p.map(p => p[0] === 'h' ? `<h3 data-k="${p.key}">${p[1]}. ${hl(L(p[2], p[3]))}</h3>` :
         `<div class="p l${p[0]}" data-k="${p.key}"><i>${p[0] === 1 || p[0] === 2 ? `(${p[1]})` : p[0] === 3 ? '–' : ''}</i><div>${p[0] === 4 ? (lang !== 'vi' ? `<div lang="en">${p[2]}</div>` : '') + (lang !== 'en' ? `<div class="vi" lang="vi">${p[3]}</div>` : '') : p[2] ? both([hl(p[2]), hl(p[3])]) : ''}</div></div>`).join('')}</div>
       ${r.n ? `<div class="note">${L(...r.n)}</div>` : ''}
-      ${fs.length ? `<h3 id="figsAt" style="scroll-margin-top:150px">${L('Figures', 'Hình minh họa')}</h3><div class="figs">${fs.map(fig).join('')}</div>` : ''}
+      ${fs.length ? `<h3 id="figsAt">${L('Figures', 'Hình minh họa')}</h3><div class="figs">${fs.map(fig).join('')}</div>` : ''}
       <div class="nav">${nav(RULES[i - 1], L('Previous', 'Trước'))}${nav(RULES[i + 1], L('Next', 'Sau'))}</div>`;
     $('favBtn').onclick = () => { const f = favs(); store.set('fav', JSON.stringify(f.includes(id) ? f.filter(x => x !== id) : [...f, id])); const k = !f.includes(id); $('favBtn').setAttribute('aria-pressed', k); drawSide(id); };
     if (!key) return scrollTo({ top: 0, behavior: 'instant' });
     const el = key === 'figs' ? $('figsAt') : [...$('view').querySelectorAll('[data-k]')].find(e => e.dataset.k === key);
-    if (el) { if (key !== 'figs') el.classList.add('hit'); el.scrollIntoView({ block: key === 'figs' ? 'start' : 'center', behavior: 'instant' }); }
+    if (el) { // khoản dài hơn nửa màn hình: đặt đầu khoản ngay dưới thanh trên
+      if (key !== 'figs') el.classList.add('hit');
+      el.scrollIntoView({ block: key === 'figs' || el.offsetHeight > innerHeight / 2 ? 'start' : 'center', behavior: 'instant' });
+    }
   }
   function drawFigs() {
     const g = [[L('Lights and shapes', 'Đèn và dấu hiệu'), f => +f.rules[0] >= 20 && +f.rules[0] < 32 || /^A[12]$/.test(f.rules[0])], [L('Situations', 'Tình huống tránh va'), f => +f.rules[0] < 20], [L('Sound signals', 'Âm hiệu'), f => +f.rules[0] >= 32], [L('Distress', 'Cấp cứu'), f => f.rules[0] === 'A4']];
-    $('view').innerHTML = `<h2>${L('All figures', 'Tất cả hình minh họa')}</h2><p class="note">${L('Schematic: lights are shown at their positions, not all are visible from one direction. The letter in each light is its colour: R red, G green, W white, Y yellow.', 'Hình sơ đồ: đèn được vẽ đúng vị trí, nhưng từ một hướng không nhìn thấy hết. Chữ trong đèn là màu: R đỏ, G xanh lục, W trắng, Y vàng.')}</p>` +
+    $('view').innerHTML = `<h2>${L('All figures', 'Tất cả hình minh họa')}</h2><p class="note">${L('Schematic, not to scale: lights are shown in their relative positions, and not all are visible from one direction. The letter in each light is its colour: R red, G green, W white, Y yellow.', 'Hình sơ đồ, không theo tỉ lệ: đèn được vẽ theo vị trí tương đối, và từ một hướng không nhìn thấy hết. Chữ trong đèn là màu: R đỏ, G xanh lục, W trắng, Y vàng.')}</p>` +
       g.map(([t, f]) => `<h3>${t}</h3><div class="figs">${FIGS.filter(f).map(x => fig(x) .replace('<figcaption>', `<figcaption><a href="#${x.rules[0]}">${name(x.rules[0])}</a> `)).join('')}</div>`).join('');
     scrollTo({ top: 0, behavior: 'instant' });
   }
@@ -311,18 +338,19 @@ if (!gateAuth()) {
     const s = search(q);
     if (s.rule) { terms = []; const [id, ...k] = s.rule.split('/'); drawSide(id); return drawRule(id, k.join('/')); }
     terms = s.ts; drawSide();
-    const clip = (t, w) => { const i = norm(t).indexOf(w); const a = Math.max(0, i - 70); return (a ? '…' : '') + t.slice(a, a + 230) + (t.length > a + 230 ? '…' : ''); };
+    const clip = t => { const i = Math.min(...terms.flatMap(k => at(t, k, true)), t.length); const a = Math.max(0, i - 70); return (a ? '…' : '') + t.slice(a, a + 230) + (t.length > a + 230 ? '…' : ''); };
     const row = x => { // hiện bản ngôn ngữ có chứa từ khóa
-      const ens = terms.some(t => norm(x.p[2]).includes(t)), t = lang === 'en' || (ens && !terms.some(t => norm(x.p[3]).includes(t))) ? x.p[2] : x.p[3];
-      return `<a href="#${x.r.id}/${x.p.key}"><b>${x.p.ref}</b> · ${title(x.r)}<p>${hl(clip(t, terms.find(w => norm(t).includes(w)) || '')).replace(/<\/?a[^>]*>/g, '')}</p></a>`;
+      const ens = terms.some(k => has(x.p[2], k)), t = lang === 'en' || (ens && !terms.some(k => has(x.p[3], k))) ? x.p[2] : x.p[3];
+      return `<a href="#${x.r.id}/${x.p.key}"><b>${x.p.ref}</b> · ${title(x.r)}<p>${hl(clip(t)).replace(/<\/?a[^>]*>/g, '')}</p></a>`;
     };
     $('view').innerHTML = `<h2>${L('Results', 'Kết quả')}: ${esc(q)}</h2>` + (s.titles.length ? `<div class="list" style="margin-top:10px">${s.titles.map(r => item(r)).join('')}</div>` : '') +
       (s.hits.length ? `<div class="sec">${s.hits.length} ${L('paragraphs', 'khoản')}</div><div class="res">${s.hits.slice(0, 60).map(row).join('')}</div>` + (s.hits.length > 60 ? `<p class="note">${L('Showing the first 60. Add a word to narrow down.', 'Đang hiện 60 khoản đầu. Gõ thêm từ để thu hẹp.')}</p>` : '')
         : s.titles.length ? '' : `<p>${L('Nothing found. Try a rule number (19, 18d) or another word.', 'Không tìm thấy. Thử số Rule (19, 18d) hoặc từ khác.')}</p>`);
     scrollTo({ top: 0, behavior: 'instant' });
   }
+  const hash = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; } };
   function route() {
-    const q = $('q').value.trim(), [id, ...k] = decodeURIComponent(location.hash.slice(1)).split('/');
+    const h = hash(), q = h.startsWith('q=') ? h.slice(2) : '', [id, ...k] = h.split('/');
     document.body.classList.toggle('open', !!(q || id));
     if (q) return drawResults(q);
     drawSide(id);
@@ -330,11 +358,24 @@ if (!gateAuth()) {
     else if (byId[id]) drawRule(id, k.join('/'));
     else { terms = []; drawFigs(); } // màn hình rộng: trang đầu hiện bộ hình ở cột phải
   }
-  addEventListener('hashchange', () => { if (!location.hash.slice(1)) terms = []; $('q').value = ''; route(); });
-  let deb; $('q').addEventListener('input', () => { clearTimeout(deb); terms = []; deb = setTimeout(route, 120); });
+  // Tìm kiếm ghi từ khóa vào địa chỉ (#q=...) để nút Back quay lại đúng danh sách, đúng chỗ đang xem
+  let back = '', seen = {};
+  addEventListener('hashchange', () => {
+    const h = hash(), q = h.startsWith('q=') ? h.slice(2) : '';
+    if (!h) terms = [];
+    $('q').value = q; route();
+    if (q && seen[q]) scrollTo({ top: seen[q], behavior: 'instant' });
+  });
+  $('view').addEventListener('click', e => { if (e.target.closest('.res a, .list a')) seen[hash().slice(2)] = scrollY; });
+  let deb; $('q').addEventListener('input', () => { clearTimeout(deb); deb = setTimeout(() => {
+    const q = $('q').value.trim(), on = hash().startsWith('q=');
+    if (!on) { back = location.hash; if (!q) return; }
+    terms = []; history[on ? 'replaceState' : 'pushState'](null, '', q ? '#q=' + encodeURIComponent(q) : back || location.pathname + location.search);
+    route();
+  }, 120); });
   $('q').addEventListener('keydown', e => { if (e.key === 'Enter') $('q').blur(); });
-  // bấm lại đúng link đang mở (hash không đổi) vẫn phải thoát khỏi kết quả tìm
-  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href').slice(1) === decodeURIComponent(location.hash.slice(1))) { e.preventDefault(); $('q').value = ''; route(); } });
+  // bấm lại đúng link đang mở (hash không đổi) vẫn phải cuộn tới chỗ đó
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href').slice(1) === hash()) { e.preventDefault(); route(); } });
 
   function applyLang() {
     document.documentElement.lang = lang === 'en' ? 'en' : 'vi';
@@ -348,7 +389,8 @@ if (!gateAuth()) {
     route();
   }
   $('langBtn').onclick = () => { lang = { both: 'vi', vi: 'en', en: 'both' }[lang]; store.set('lang', lang); applyLang(); };
-  const setNight = on => { document.body.classList.toggle('night', on); $('nightBtn').setAttribute('aria-pressed', on); };
+  new ResizeObserver(() => document.documentElement.style.setProperty('--top', $('top').offsetHeight + 12 + 'px')).observe($('top'));
+  const setNight = on => { document.body.classList.toggle('night', on); document.querySelector('meta[name=theme-color]').content = on ? '#000000' : '#020617'; $('nightBtn').setAttribute('aria-pressed', on); };
   $('nightBtn').onclick = () => { const on = !document.body.classList.contains('night'); setNight(on); store.set('night', on ? 1 : ''); };
   setNight(!!store.get('night'));
 
@@ -368,8 +410,8 @@ if (!gateAuth()) {
     return { st, live, fresh, state: fresh.length ? 'new' : !live || age > 30 ? 'bad' : 'ok' };
   }
   $('updBtn').onclick = async () => {
-    const d = $('dlg');
-    const show = h => { d.innerHTML = `<h2 id="dlgT">${L('COLREG updates', 'Cập nhật COLREG')}</h2>${h}<div class="row"><button id="dlgX">${L('Close', 'Đóng')}</button></div>`; $('dlgX').onclick = () => d.close(); };
+    const d = $('dlg'), needKey = !$('userCount').hidden && !store.get('key'); // chỉ chủ app, trên máy chưa có khóa
+    const show = h => { d.innerHTML = `<h2 id="dlgT">${L('COLREG updates', 'Cập nhật COLREG')}</h2>${h}<div class="row">${needKey ? `<button id="dlgK">${L('Sign in again to see the user count', 'Đăng nhập lại để hiện số người dùng')}</button>` : ''}<button id="dlgX">${L('Close', 'Đóng')}</button></div>`; $('dlgX').onclick = () => d.close(); if (needKey) $('dlgK').onclick = () => { d.close(); gateOpen(); }; };
     show(`<p role="status">${L('Checking…', 'Đang kiểm tra…')}</p>`); d.showModal();
     const [c] = await Promise.all([checkLaw(), checkApp()]);
     const when = c.st ? `<p>${L(`IMO list dated ${dmy(c.st.listDate)}, last checked ${dmy(c.st.checkedAt)}.`, `Danh mục của IMO đề ngày ${dmy(c.st.listDate)}, kiểm tra lần cuối ${dmy(c.st.checkedAt)}.`)}</p>` : '';
@@ -391,7 +433,11 @@ if (!gateAuth()) {
   }
   $('updBar').onclick = async () => {
     $('updBar').disabled = true;
-    try { const r = await navigator.serviceWorker.getRegistration(); if (r) await r.update(); } catch (e) {}
+    try { // chờ tải đủ bộ file mới rồi mới mở lại, tối đa 30 s
+      const r = await navigator.serviceWorker.getRegistration(); if (r) await r.update();
+      const w = r && (r.installing || r.waiting);
+      if (w) await Promise.race([new Promise(ok => w.addEventListener('statechange', () => { if (/activated|redundant/.test(w.state)) ok(); })), new Promise(ok => setTimeout(ok, 30000))]);
+    } catch (e) {}
     location.replace(location.pathname + '?u=' + Date.now()); // ?u= để không lấy lại trang cũ trong bộ nhớ đệm trình duyệt
   };
   if (/[?&]u=/.test(location.search)) history.replaceState(null, '', location.pathname);
