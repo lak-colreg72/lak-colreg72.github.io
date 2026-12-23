@@ -21,20 +21,20 @@
     --own:#38BDF8; --oth:#FB923C; --lR:#FF4D4D; --lG:#2EE06F; --lW:#FFFFFF; --lY:#FFD23F; --blue:#1D4ED8; --orange:#FF8A1F;
     --day:#CFE2EE; --shape:#0A0A0A; --hullday:#7C93A8;
     /* kính: nền trong, viền sáng, ánh phản chiếu ở mép */
-    --glass:rgba(12,22,46,.72); --fill:rgba(255,255,255,.08); --edge:rgba(255,255,255,.2);
+    --glass:rgba(12,22,46,.72); --sheen:linear-gradient(135deg,rgba(255,255,255,.13),transparent 45%); --fill:rgba(255,255,255,.08); --edge:rgba(255,255,255,.2);
     --shine:inset 0 1px 0 rgba(255,255,255,.34), inset 0 -1px 0 rgba(255,255,255,.08), inset 0 10px 18px -12px rgba(255,255,255,.28);
     --lift:0 10px 30px rgba(0,0,0,.42); --blur:blur(18px) saturate(1.7) brightness(.6);
   }
   /* Chế độ đêm: chỉ màu đỏ, giữ thị lực ban đêm trên buồng lái. Màu đèn trong hình đọc bằng chữ R/G/W/Y */
-  body.night{
+  @media screen{ body.night{
     --bg:#000; --card:#0a0000; --muted:#160000; --border:#4a0d0d;
     --fg:#ff4d4d; --fg2:#dd4646; --accent:#ff3030; --accent-fg:#000;
     --warn:#ff6a3d; --err:#ff2020; --ring:#ff4d4d; --mark:#5c0f0f; --mark-fg:#ff8080;
     --sea:#0d0000; --ink:#ff5a5a; --hull:#4a1212; --wave:#5a1414; --land:#2a0808; --zone:#6e1919; --go:#ff5a5a;
     --own:#ff4040; --oth:#b03030; --lR:#ff5050; --lG:#ff5050; --lW:#ff5050; --lY:#ff5050; --blue:#5c0f0f; --orange:#a02a2a;
     --day:#1d0303; --shape:#ff4d4d; --hullday:#4a1212;
-    --glass:#000; --fill:#160000; --edge:#4a0d0d; --shine:none; --lift:none; --blur:none; /* đêm: không kính, không ánh sáng thừa */
-  }
+    --glass:#000; --sheen:none; --fill:#160000; --edge:#4a0d0d; --shine:none; --lift:none; --blur:none; /* đêm: không kính, không ánh sáng thừa */
+  } } /* in ra giấy thì hình giữ đủ màu đèn */
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--top,150px)} /* --top = chiều cao thanh trên, đo bằng JS */
   body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--sans);
@@ -125,14 +125,17 @@
   body:not(.night)::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     background:radial-gradient(60vmax 50vmax at 0% 0%,#0c3a5e 0%,transparent 70%),radial-gradient(55vmax 50vmax at 105% 35%,#33205f 0%,transparent 70%),radial-gradient(60vmax 45vmax at 20% 110%,#0b4540 0%,transparent 70%)}
   #top{background:linear-gradient(var(--bg),transparent);border-bottom:0}
-  #top > div,dialog,#gate .box{background:var(--glass);border:1px solid var(--edge);border-radius:28px;box-shadow:var(--shine),var(--lift);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+  #top > div,dialog,#gate .box{background:var(--sheen),var(--glass);border:1px solid var(--edge);border-radius:28px;box-shadow:var(--shine),var(--lift);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
   #top > div{padding:10px}
   button,input,.chips a,#homeBtn,.nav a{background:var(--fill);border-color:var(--edge);border-radius:22px;box-shadow:var(--shine)}
-  .nav a,.note{border-radius:18px} .note{background:var(--fill);border-color:var(--edge)}
+  .nav a,.note{border-radius:18px}
+  /* Ô gõ, ghi chú và bảng số: nền đặc để dễ đọc */
+  #q{background:var(--card);box-shadow:none} body:not(.night) #q{border-color:#64748B} td,th{background:var(--card)}
   .list a,.res a,.p{border-radius:14px} .list a:hover,.list a[aria-current],.res a:hover,.p.hit{background:var(--fill)}
   .primary{background:var(--accent);border-color:var(--accent)}
   @media (prefers-reduced-motion:no-preference){button,.chips a,#homeBtn,.nav a{transition:transform .18s ease-out,border-color .18s} button:active,.chips a:active,#homeBtn:active,.nav a:active{transform:scale(.96)}}
-  @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){body:not(.night){--glass:#0E1223;--fill:#1A1E2F;--edge:#5b6b84;--blur:none;--shine:none} body:not(.night)::before{display:none}}
+  @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){body:not(.night){--glass:#0E1223;--fill:#1A1E2F;--edge:#5b6b84;--blur:none;--shine:none;--sheen:none} body:not(.night)::before{display:none}}
+  html.noglass body:not(.night){--glass:#0E1223;--fill:#1A1E2F;--edge:#5b6b84;--blur:none;--shine:none;--sheen:none} html.noglass body:not(.night)::before{display:none} /* công tắc Hiệu ứng kính ở cuối trang */
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){body:not(.night){--glass:#0E1223}}
 
   /* Lucian UX/UI Prompt #001 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#001
@@ -146,6 +149,7 @@
     :is(#top button,dialog button,.chips a,#homeBtn,#favBtn):active{transform:scale(1.03,.92)}
   }
   @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){body:not(.night) :is(#top button,dialog button,.chips a,#homeBtn,#favBtn){background:var(--fill);border-color:var(--edge);box-shadow:none} body:not(.night) :is(#top button,dialog button,.chips a,#homeBtn,#favBtn)::before{display:none}}
+  html.noglass body:not(.night) :is(#top button,dialog button,.chips a,#homeBtn,#favBtn){background:var(--fill);border-color:var(--edge);box-shadow:none} html.noglass body:not(.night) :is(#top button,dialog button,.chips a,#homeBtn,#favBtn)::before{display:none}
 
   /* Lucian UX/UI Prompt #012 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#012
      Lấy phần màu đổ xuống dải ruy băng và cú nảy; bỏ pháo giấy, số đếm */
@@ -158,6 +162,22 @@
      Chỉ ẩn trên màn hình hẹp; màn hình rộng còn cột mục lục bám theo thanh trên */
   @media (max-width:899px){body.hidebar #top{transform:translateY(-110%)}}
   @media (prefers-reduced-motion:no-preference){#top{transition:transform .38s cubic-bezier(.2,.8,.2,1)}}
+
+  /* Công tắc Hiệu ứng kính (ẩn ở chế độ đêm vì lúc đó vốn không có kính) */
+  .sw{display:flex;width:max-content;align-items:center;gap:10px;min-height:44px;margin:8px auto 0;font-size:14px;color:var(--fg2);cursor:pointer} body.night .sw{display:none}
+  .sw input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
+  .sw i{position:relative;width:52px;height:30px;border-radius:99px;background:#64748B}
+  .sw i::after{content:"";position:absolute;inset:3px auto 3px 3px;width:24px;border-radius:99px;background:linear-gradient(145deg,#fff,#dbe6f0);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+  .sw :checked + i{background:#15803D} .sw :checked + i::after{transform:translateX(22px)}
+  .sw :focus-visible + i{outline:2px solid var(--ring);outline-offset:2px}
+  @media (prefers-reduced-motion:no-preference){.sw i{transition:background .2s} .sw i::after{transition:transform .3s cubic-bezier(.22,1.3,.36,1)}}
+
+  /* In ra giấy: nền trắng chữ đen, chỉ giữ nội dung luật và hình */
+  @media print{
+    body,body.night{--bg:#fff;--card:#fff;--muted:#fff;--fill:#fff;--fg:#000;--fg2:#333;--accent:#14532D;--border:#777;--edge:#777;--mark:#fff;--mark-fg:#000;background:#fff}
+    body::before,#top,#updBar,.sw,.nav,#favBtn,.chips{display:none!important} main{display:block;padding:0} #side{position:static;max-height:none;overflow:visible} body.open #side{display:none}
+    .p,figure{break-inside:avoid} h2,h3{break-after:avoid}
+  }
 </style>
 </head>
 <body>
@@ -182,6 +202,7 @@ const GATE_TXT = {
   vi: { text: 'Đăng nhập bằng tài khoản Google một lần. Sau đó app dùng được offline.' + (LOG_URL ? ' Email và tên của bạn được ghi lại để chủ app biết ai đang dùng.' : '') + ' Nếu mở từ Zalo hoặc Facebook mà không đăng nhập được, hãy mở link này bằng Chrome hoặc Safari.', offline: 'Lần đăng nhập đầu tiên cần có mạng.', fail: 'Đăng nhập không thành công. Thử lại.' }
 };
 const gateT = k => LANG0 === 'both' ? GATE_TXT.en[k] + '\n\n' + GATE_TXT.vi[k] : GATE_TXT[LANG0][k]; // chưa chọn ngôn ngữ thì hiện cả hai
+document.documentElement.classList.toggle('noglass', !!store.get('noglass')); // đặt sớm để không chớp kính
 function gateMsg(s, err) { const m = document.getElementById('gateMsg'); m.textContent = s || ''; m.className = err ? 'err' : ''; }
 function gateAuth() { try { return JSON.parse(store.get('auth')); } catch (e) { return null; } }
 async function sha256(s) {
@@ -256,6 +277,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
   <article id="view"></article>
 </main>
 <footer id="foot"></footer>
+<label class="sw"><input type="checkbox" role="switch" id="fx"><i></i><span id="fxT"></span></label>
 <footer class="sign">© 2026 Khang Dang &middot; v1.0</footer>
 <button id="updBar" class="primary" hidden></button>
 <dialog id="dlg" aria-labelledby="dlgT"></dialog>
@@ -264,7 +286,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
 <script src="figures.js"></script>
 <script>
 (() => {
-  const APP_VER = 'colreg-v9'; // luôn tăng cùng VERSION trong sw.js
+  const APP_VER = 'colreg-v10'; // luôn tăng cùng VERSION trong sw.js
   // Các nghị quyết sửa đổi đã nằm trong nội dung app. Cập nhật nội dung theo nghị quyết mới thì thêm số vào đây.
   const KNOWN = ['A.464(XII)', 'A.626(15)', 'A.678(16)', 'A.736(18)', 'A.910(22)', 'A.1004(25)', 'A.1085(28)'];
   const IMO_URL = 'https://www.imo.org/en/About/Conventions/Pages/COLREG.aspx';
@@ -439,6 +461,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
     $('sub').textContent = L('Collision Regulations', 'Quy tắc phòng ngừa đâm va');
     $('q').placeholder = L('Rule number or keyword: 19, 18d, anchor', 'Số Rule hoặc từ khóa: 19, 18d, tàu neo'); $('q').setAttribute('aria-label', L('Search', 'Tìm kiếm'));
     $('updBar').textContent = L('New app version. Tap to load', 'Có bản app mới. Chạm để tải');
+    $('fxT').textContent = L('Glass effects', 'Hiệu ứng kính');
     $('foot').textContent = L('The English text governs. For reference and study; it does not replace the official publication on board.', 'Bản dịch tiếng Việt chỉ để tham khảo, bản tiếng Anh là chuẩn. App dùng để tra cứu và học tập, không thay ấn phẩm chính thức trên tàu.');
     route();
   }
@@ -447,6 +470,8 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
   const setNight = on => { document.body.classList.toggle('night', on); document.querySelector('meta[name=theme-color]').content = on ? '#000000' : '#020617'; $('nightBtn').setAttribute('aria-pressed', on); };
   $('nightBtn').onclick = () => { const on = !document.body.classList.contains('night'); setNight(on); store.set('night', on ? 1 : ''); };
   setNight(!!store.get('night'));
+  $('fx').checked = !store.get('noglass');
+  $('fx').onchange = e => { document.documentElement.classList.toggle('noglass', !e.target.checked); store.set('noglass', e.target.checked ? '' : 1); };
 
   /* ---------- Nút Update ----------
      status.json do GitHub Actions ghi mỗi tuần sau khi đọc danh mục sửa đổi của IMO (check_imo.py).
