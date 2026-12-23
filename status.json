@@ -1,0 +1,42 @@
+{
+  "checkedAt": "2026-12-23",
+  "listDate": "2026-07-03",
+  "source": "https://wwwcdn.imo.org/localresources/en/About/Conventions/StatusOfConventions/List%20of%20the%20Conventions%20and%20their%20amendments.pdf",
+  "amendments": [
+    {
+      "year": "1981",
+      "res": "A.464(XII)",
+      "inForce": "1 June 1983"
+    },
+    {
+      "year": "1987",
+      "res": "A.626(15)",
+      "inForce": "19 November 1989"
+    },
+    {
+      "year": "1989",
+      "res": "A.678(16)",
+      "inForce": "19 April 1991"
+    },
+    {
+      "year": "1993",
+      "res": "A.736(18)",
+      "inForce": "4 November 1995"
+    },
+    {
+      "year": "2001",
+      "res": "A.910(22)",
+      "inForce": "29 November 2003"
+    },
+    {
+      "year": "2007",
+      "res": "A.1004(25)",
+      "inForce": "1 December 2009"
+    },
+    {
+      "year": "2013",
+      "res": "A.1085(28)",
+      "inForce": "1 January 2016"
+    }
+  ]
+}

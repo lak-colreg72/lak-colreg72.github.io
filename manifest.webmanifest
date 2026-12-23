@@ -1,0 +1,16 @@
+{
+  "name": "COLREG 72 — Quy tắc phòng ngừa đâm va",
+  "short_name": "COLREG 72",
+  "description": "Tra cứu COLREG 72 offline, song ngữ Anh – Việt, có hình minh họa",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "lang": "vi",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
