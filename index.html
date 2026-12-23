@@ -98,7 +98,8 @@
   dialog .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
   .primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:600}
   #updBar{position:fixed;z-index:6;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);max-width:480px;margin:0 auto;box-shadow:0 6px 20px rgba(0,0,0,.45)}
-  footer{text-align:center;font-size:13px;color:var(--fg2);padding:16px 16px 32px;max-width:72ch;margin:0 auto}
+  footer{text-align:center;font-size:13px;color:var(--fg2);padding:16px 16px 8px;max-width:72ch;margin:0 auto}
+  footer.sign{padding:8px 16px 32px;letter-spacing:.3px}
   @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
   /* Màn hình đăng nhập lần đầu */
   body.locked > :not(#gate){display:none!important}
@@ -204,6 +205,7 @@ if (!gateAuth()) {
   <article id="view"></article>
 </main>
 <footer id="foot"></footer>
+<footer class="sign">© 2026 Khang Dang &middot; v1.0</footer>
 <button id="updBar" class="primary" hidden></button>
 <dialog id="dlg" aria-labelledby="dlgT"></dialog>
 
@@ -211,7 +213,7 @@ if (!gateAuth()) {
 <script src="figures.js"></script>
 <script>
 (() => {
-  const APP_VER = 'colreg-v4'; // luôn tăng cùng VERSION trong sw.js
+  const APP_VER = 'colreg-v5'; // luôn tăng cùng VERSION trong sw.js
   // Các nghị quyết sửa đổi đã nằm trong nội dung app. Cập nhật nội dung theo nghị quyết mới thì thêm số vào đây.
   const KNOWN = ['A.464(XII)', 'A.626(15)', 'A.678(16)', 'A.736(18)', 'A.910(22)', 'A.1004(25)', 'A.1085(28)'];
   const IMO_URL = 'https://www.imo.org/en/About/Conventions/Pages/COLREG.aspx';
@@ -337,7 +339,7 @@ if (!gateAuth()) {
     $('sub').textContent = L('Collision Regulations', 'Quy tắc phòng ngừa đâm va');
     $('q').placeholder = L('Rule number or keyword: 19, 18d, anchor', 'Số Rule hoặc từ khóa: 19, 18d, tàu neo'); $('q').setAttribute('aria-label', L('Search', 'Tìm kiếm'));
     $('updBar').textContent = L('New app version. Tap to load', 'Có bản app mới. Chạm để tải');
-    $('foot').textContent = L('The English text governs. For reference and study; it does not replace the official publication on board.', 'Bản dịch tiếng Việt chỉ để tham khảo, bản tiếng Anh là chuẩn. App dùng để tra cứu và học tập, không thay ấn phẩm chính thức trên tàu.') + ' ' + APP_VER;
+    $('foot').textContent = L('The English text governs. For reference and study; it does not replace the official publication on board.', 'Bản dịch tiếng Việt chỉ để tham khảo, bản tiếng Anh là chuẩn. App dùng để tra cứu và học tập, không thay ấn phẩm chính thức trên tàu.');
     route();
   }
   $('langBtn').onclick = () => { lang = { both: 'vi', vi: 'en', en: 'both' }[lang]; store.set('lang', lang); applyLang(); };
