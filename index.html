@@ -71,7 +71,7 @@
   @media (max-width:600px){ body.own .ttl{display:block} body.own #userCount{min-height:32px!important;padding:0!important} body.own .bar h1 small{display:none} } /* chủ app có thêm 2 con số nên xếp 2 hàng sớm hơn */
   @media (max-width:480px){ #top{padding-top:calc(env(safe-area-inset-top) + 24px);padding-left:12px;padding-right:12px} main{padding:12px} .bar button span{display:none}
     .ttl{display:block} #userCount,#userCount span{gap:3px} #userCount span{margin-left:3px} #userCount svg{width:16px;height:16px} }
-  @media (max-width:350px){ .bar h1 small{display:none} #userCount{flex-wrap:wrap} #userCount span{margin-left:0} }
+  @media (max-width:350px){ .bar{gap:4px} .bar h1{font-size:14px} .bar h1 small{display:none} #userCount{flex-wrap:wrap} #userCount span{margin-left:0} }
   h2{font-size:24px;line-height:1.25;margin:0;text-wrap:balance} h3{font-size:16px;margin:24px 0 8px} h3 small{display:block;font-size:14px;font-weight:400;color:var(--fg2)}
   .sec{font-size:14px;font-weight:600;color:var(--fg2);margin:20px 0 6px}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -309,7 +309,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
 <script src="figures.js"></script>
 <script>
 (() => {
-  const APP_VER = 'colreg-v14'; // luôn tăng cùng VERSION trong sw.js
+  const APP_VER = 'colreg-v15'; // luôn tăng cùng VERSION trong sw.js
   // Các nghị quyết sửa đổi đã nằm trong nội dung app. Cập nhật nội dung theo nghị quyết mới thì thêm số vào đây.
   const KNOWN = ['A.464(XII)', 'A.626(15)', 'A.678(16)', 'A.736(18)', 'A.910(22)', 'A.1004(25)', 'A.1085(28)'];
   const IMO_URL = 'https://www.imo.org/en/About/Conventions/Pages/COLREG.aspx';
