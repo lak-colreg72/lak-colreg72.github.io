@@ -1,6 +1,6 @@
 // Service worker: lưu toàn bộ app vào máy để chạy offline.
 // Khi sửa bất kỳ file nào, tăng VERSION và tăng APP_VER trong index.html cho giống.
-const VERSION = 'colreg-v10';
+const VERSION = 'colreg-v11';
 const FILES = ['./', './index.html', './rules.js', './figures.js', './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
