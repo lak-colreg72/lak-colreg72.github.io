@@ -228,10 +228,17 @@ function countOpen() {
   try { if (!LOG_URL || !gateAuth() || location.hostname === 'localhost' || sessionStorage.getItem('colreg.open')) return; sessionStorage.setItem('colreg.open', 1); } catch (e) { return; }
   store.set('opens', +store.get('opens') + 1);
 }
+// Mỗi lần gửi có mã riêng, giữ nguyên tới khi máy chủ trả "ok": rớt mạng phải gửi lại thì máy chủ nhận ra và không cộng 2 lần.
 let sending;
+async function sendBatches() {
+  while (store.get('batch') || +store.get('opens')) {
+    if (!store.get('batch')) { store.set('batch', JSON.stringify({ opens: +store.get('opens'), id: Math.random().toString(36).slice(2, 10) })); store.set('opens', 0); }
+    if (await post(JSON.parse(store.get('batch'))) !== 'ok') return;
+    store.set('batch', '');
+  }
+}
 function sendOpens() {
-  const n = +store.get('opens');
-  if (!sending && n && navigator.onLine) sending = post({ opens: n }).then(s => { if (s === 'ok') store.set('opens', store.get('opens') - n); }).catch(() => {}).finally(() => { sending = null; });
+  if (!sending && navigator.onLine) sending = sendBatches().catch(() => {}).finally(() => { sending = null; });
   return sending;
 }
 // Số người đã đăng nhập và số lượt truy cập, chỉ hiện cho chủ app. Offline thì hiện số lấy được lần trước.
@@ -301,7 +308,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
 <script src="figures.js"></script>
 <script>
 (() => {
-  const APP_VER = 'colreg-v12'; // luôn tăng cùng VERSION trong sw.js
+  const APP_VER = 'colreg-v13'; // luôn tăng cùng VERSION trong sw.js
   // Các nghị quyết sửa đổi đã nằm trong nội dung app. Cập nhật nội dung theo nghị quyết mới thì thêm số vào đây.
   const KNOWN = ['A.464(XII)', 'A.626(15)', 'A.678(16)', 'A.736(18)', 'A.910(22)', 'A.1004(25)', 'A.1085(28)'];
   const IMO_URL = 'https://www.imo.org/en/About/Conventions/Pages/COLREG.aspx';
