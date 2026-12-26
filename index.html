@@ -159,6 +159,15 @@
   @media (prefers-reduced-motion:no-preference){#favBtn .in{transition:clip-path .55s cubic-bezier(.6,0,.3,1)} #favBtn.pop svg{animation:fav-drop .7s var(--ux-ease)}}
   @keyframes fav-drop{0%{transform:translateY(0)}30%{transform:translateY(7px) scaleY(.9)}60%{transform:translateY(-5px)}100%{transform:none}}
 
+  /* Transitions.dev, Modal open / close · (c) 2026 Jakub Antalik · https://transitions.dev/transitions/modal-open-close/
+     Hộp thoại phóng nhẹ khi mở, thu nhẹ khi đóng. Viết lại bằng CSS cho thẻ dialog; trình duyệt cũ thì hiện ngay như trước */
+  @media (prefers-reduced-motion:no-preference){
+    dialog,dialog::backdrop{opacity:0;transition:opacity .15s,transform .15s,display .15s allow-discrete,overlay .15s allow-discrete;transition-timing-function:cubic-bezier(.22,1,.36,1)}
+    dialog{transform:scale(.96);pointer-events:none}
+    dialog[open],dialog[open]::backdrop{opacity:1;transition-duration:.25s} dialog[open]{transform:none;pointer-events:auto}
+    @starting-style{dialog[open],dialog[open]::backdrop{opacity:0} dialog[open]{transform:scale(.96)}}
+  }
+
   /* Lucian UX/UI Prompt #212 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#212
      Chỉ ẩn trên màn hình hẹp; màn hình rộng còn cột mục lục bám theo thanh trên */
   @media (max-width:899px){body.hidebar #top{transform:translateY(-110%)}}
@@ -309,7 +318,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
 <script src="figures.js"></script>
 <script>
 (() => {
-  const APP_VER = 'colreg-v15'; // luôn tăng cùng VERSION trong sw.js
+  const APP_VER = 'colreg-v16'; // luôn tăng cùng VERSION trong sw.js
   // Các nghị quyết sửa đổi đã nằm trong nội dung app. Cập nhật nội dung theo nghị quyết mới thì thêm số vào đây.
   const KNOWN = ['A.464(XII)', 'A.626(15)', 'A.678(16)', 'A.736(18)', 'A.910(22)', 'A.1004(25)', 'A.1085(28)'];
   const IMO_URL = 'https://www.imo.org/en/About/Conventions/Pages/COLREG.aspx';
