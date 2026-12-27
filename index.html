@@ -75,8 +75,8 @@
   h2{font-size:24px;line-height:1.25;margin:0;text-wrap:balance} h3{font-size:16px;margin:24px 0 8px} h3 small{display:block;font-size:14px;font-weight:400;color:var(--fg2)}
   .sec{font-size:14px;font-weight:600;color:var(--fg2);margin:20px 0 6px}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chips a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:22px;background:var(--muted);border:1px solid var(--border);color:var(--fg);text-decoration:none;font-size:15px}
-  .chips a:hover{border-color:var(--accent)}
+  .chips>*{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:22px;background:var(--muted);border:1px solid var(--border);color:var(--fg);text-decoration:none;font-size:15px}
+  .chips>*:hover{border-color:var(--accent)}
   .list a{display:flex;gap:12px;align-items:baseline;min-height:44px;padding:9px 8px;color:var(--fg);text-decoration:none;border-radius:8px}
   .list a:hover{background:var(--muted)} .list a[aria-current]{background:var(--muted);box-shadow:inset 0 0 0 1px var(--accent)}
   .list b{flex:none;width:28px;font-family:var(--mono);color:var(--accent)}
@@ -89,7 +89,7 @@
   .p > div{min-width:0;flex:1;max-width:72ch} .p p{margin:0}
   .l2{margin-left:26px} .l3{margin-left:52px}
   .both p.vi, .both .vi{color:var(--fg2)} .p p + p{margin-top:5px}
-  .p.hit{background:var(--muted);box-shadow:inset 0 0 0 1px var(--accent)}
+  .p.hit,.p.say{background:var(--muted);box-shadow:inset 0 0 0 1px var(--accent)}
   mark{background:var(--mark);color:var(--mark-fg);border-radius:3px;padding:0 1px}
   .note{border:1px solid var(--border);background:var(--card);border-radius:8px;padding:10px 12px;font-size:14px;color:var(--fg2);margin-top:14px}
   table{border-collapse:collapse;font-size:14px;margin:6px 0;display:block;overflow-x:auto}
@@ -128,13 +128,13 @@
   #top{background:linear-gradient(var(--bg),transparent);border-bottom:0}
   #top > div,dialog,#gate .box{background:var(--sheen),var(--glass);border:1px solid var(--edge);border-radius:28px;box-shadow:var(--shine),var(--lift);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
   #top > div{padding:10px}
-  button,input,.chips a,#homeBtn,.nav a{background:var(--fill);border-color:var(--edge);border-radius:22px;box-shadow:var(--shine)}
+  button,input,.chips>*,#homeBtn,.nav a{background:var(--fill);border-color:var(--edge);border-radius:22px;box-shadow:var(--shine)}
   .nav a,.note{border-radius:18px}
   /* Ô gõ, ghi chú và bảng số: nền đặc để dễ đọc */
   #q{background:var(--card);box-shadow:none} body:not(.night) #q{border-color:#64748B} td,th{background:var(--card)}
-  .list a,.res a,.p{border-radius:14px} .list a:hover,.list a[aria-current],.res a:hover,.p.hit{background:var(--fill)}
+  .list a,.res a,.p{border-radius:14px} .list a:hover,.list a[aria-current],.res a:hover,.p.hit,.p.say{background:var(--fill)}
   .primary{background:var(--accent);border-color:var(--accent)}
-  @media (prefers-reduced-motion:no-preference){button,.chips a,#homeBtn,.nav a{transition:transform .18s ease-out,border-color .18s} button:active,.chips a:active,#homeBtn:active,.nav a:active{transform:scale(.96)}}
+  @media (prefers-reduced-motion:no-preference){button,.chips>*,#homeBtn,.nav a{transition:transform .18s ease-out,border-color .18s} button:active,.chips>*:active,#homeBtn:active,.nav a:active{transform:scale(.96)}}
   @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){body:not(.night){--glass:#0E1223;--fill:#1A1E2F;--edge:#5b6b84;--blur:none;--shine:none;--sheen:none} body:not(.night)::before{display:none}}
   html.noglass body:not(.night){--glass:#0E1223;--fill:#1A1E2F;--edge:#5b6b84;--blur:none;--shine:none;--sheen:none} html.noglass body:not(.night)::before{display:none} /* công tắc Hiệu ứng kính ở cuối trang */
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){body:not(.night){--glass:#0E1223}}
@@ -142,15 +142,15 @@
   /* Lucian UX/UI Prompt #001 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#001
      Lấy phần mặt kính, vệt sáng dạng vòm và cú nhún khi bấm; bỏ quầng trôi, tự nhấp nhô, hút theo chuột */
   body{--ux-ease:cubic-bezier(.2,.8,.2,1);--ux-spring:cubic-bezier(.34,1.45,.64,1)}
-  body:not(.night) :is(#top button,dialog button,.chips a,#homeBtn,#favBtn){position:relative;isolation:isolate;border-color:transparent;background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.03) 55%,rgba(255,255,255,.1));
+  body:not(.night) :is(#top button,dialog button,.chips>*,#homeBtn,#favBtn){position:relative;isolation:isolate;border-color:transparent;background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.03) 55%,rgba(255,255,255,.1));
     box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -12px 20px -14px rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.16),0 3px 8px -4px rgba(0,0,0,.75)}
-  body:not(.night) :is(#top button,dialog button,.chips a,#homeBtn,#favBtn)::before{content:"";position:absolute;z-index:-1;left:9%;right:9%;top:7%;height:42%;border-radius:999px;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0))}
+  body:not(.night) :is(#top button,dialog button,.chips>*,#homeBtn,#favBtn)::before{content:"";position:absolute;z-index:-1;left:9%;right:9%;top:7%;height:42%;border-radius:999px;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0))}
   @media (prefers-reduced-motion:no-preference){
-    :is(#top button,dialog button,.chips a,#homeBtn,#favBtn){transition:transform .55s var(--ux-spring)}
-    :is(#top button,dialog button,.chips a,#homeBtn,#favBtn):active{transform:scale(1.03,.92)}
+    :is(#top button,dialog button,.chips>*,#homeBtn,#favBtn){transition:transform .55s var(--ux-spring)}
+    :is(#top button,dialog button,.chips>*,#homeBtn,#favBtn):active{transform:scale(1.03,.92)}
   }
-  @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){body:not(.night) :is(#top button,dialog button,.chips a,#homeBtn,#favBtn){background:var(--fill);border-color:var(--edge);box-shadow:none} body:not(.night) :is(#top button,dialog button,.chips a,#homeBtn,#favBtn)::before{display:none}}
-  html.noglass body:not(.night) :is(#top button,dialog button,.chips a,#homeBtn,#favBtn){background:var(--fill);border-color:var(--edge);box-shadow:none} html.noglass body:not(.night) :is(#top button,dialog button,.chips a,#homeBtn,#favBtn)::before{display:none}
+  @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){body:not(.night) :is(#top button,dialog button,.chips>*,#homeBtn,#favBtn){background:var(--fill);border-color:var(--edge);box-shadow:none} body:not(.night) :is(#top button,dialog button,.chips>*,#homeBtn,#favBtn)::before{display:none}}
+  html.noglass body:not(.night) :is(#top button,dialog button,.chips>*,#homeBtn,#favBtn){background:var(--fill);border-color:var(--edge);box-shadow:none} html.noglass body:not(.night) :is(#top button,dialog button,.chips>*,#homeBtn,#favBtn)::before{display:none}
 
   /* Lucian UX/UI Prompt #012 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#012
      Lấy phần màu đổ xuống dải ruy băng và cú nảy; bỏ pháo giấy, số đếm */
@@ -185,7 +185,7 @@
   /* In ra giấy: nền trắng chữ đen, chỉ giữ nội dung luật và hình */
   @media print{
     body,body.night{--bg:#fff;--card:#fff;--muted:#fff;--fill:#fff!important;--glass:#fff!important;--sheen:none!important;--fg:#000;--fg2:#333;--accent:#14532D;--border:#777;--edge:#777!important;--mark:#fff;--mark-fg:#000;background:#fff}
-    body::before,dialog,#top,#updBar,.sw,.nav,#favBtn,.chips{display:none!important} main{display:block;padding:0} #side{position:static;max-height:none;overflow:visible} body.open #side{display:none}
+    body::before,dialog,#top,#updBar,.sw,.nav,#favBtn,.chips,#sayMsg{display:none!important} main{display:block;padding:0} #side{position:static;max-height:none;overflow:visible} body.open #side{display:none}
     .p,figure{break-inside:avoid} h2,h3{break-after:avoid}
   }
 </style>
@@ -318,7 +318,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
 <script src="figures.js"></script>
 <script>
 (() => {
-  const APP_VER = 'colreg-v16'; // luôn tăng cùng VERSION trong sw.js
+  const APP_VER = 'colreg-v17'; // luôn tăng cùng VERSION trong sw.js
   // Các nghị quyết sửa đổi đã nằm trong nội dung app. Cập nhật nội dung theo nghị quyết mới thì thêm số vào đây.
   const KNOWN = ['A.464(XII)', 'A.626(15)', 'A.678(16)', 'A.736(18)', 'A.910(22)', 'A.1004(25)', 'A.1085(28)'];
   const IMO_URL = 'https://www.imo.org/en/About/Conventions/Pages/COLREG.aspx';
@@ -410,13 +410,14 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
     const nav = (x, w) => x ? `<a href="#${x.id}"><small>${w}</small>${name(x.id)} · ${title(x)}</a>` : '<span style="flex:1"></span>';
     $('view').innerHTML = `<div class="head"><div><h2>${name(id)}. ${hl(lang === 'both' ? r.t[0] : title(r))}</h2>${lang === 'both' ? `<p lang="vi">${hl(r.t[1])}</p>` : ''}</div>
       <button id="favBtn" aria-pressed="${on}" aria-label="${L('Bookmark', 'Đánh dấu')}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="in" d="M6 3h12v18l-6-4-6 4z"/><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
-      ${fs.length ? `<div class="chips" style="margin:12px 0 4px"><a href="#${id}/figs">${L('Figures', 'Hình minh họa')} (${fs.length})</a></div>` : ''}
+      <div class="chips" style="margin:12px 0 4px">${fs.length ? `<a href="#${id}/figs">${L('Figures', 'Hình minh họa')} (${fs.length})</a>` : ''}${window.speechSynthesis ? '<button id="sayBtn"></button>' : ''}</div><p class="note" id="sayMsg" role="status" hidden></p>
       <div class="${lang}">${r.p.map(p => p[0] === 'h' ? `<h3 data-k="${p.key}">${p[1]}. ${lang === 'both' ? `${hl(p[2])}<small lang="vi">${hl(p[3])}</small>` : hl(L(p[2], p[3]))}</h3>` :
         `<div class="p l${p[0]}" data-k="${p.key}"><i>${p[0] === 1 || p[0] === 2 ? `(${p[1]})` : p[0] === 3 ? '–' : ''}</i><div>${p[0] === 4 ? (lang !== 'vi' ? `<div lang="en">${p[2]}</div>` : '') + (lang !== 'en' ? `<div class="vi" lang="vi">${p[3]}</div>` : '') : p[2] ? both([hl(p[2]), hl(p[3])]) : ''}</div></div>`).join('')}</div>
       ${r.n ? `<div class="note">${L(...r.n)}</div>` : ''}
       ${fs.length ? `<h3 id="figsAt">${L('Figures', 'Hình minh họa')}</h3><div class="figs">${fs.map(fig).join('')}</div>` : ''}
       <div class="nav">${nav(RULES[i - 1], L('Previous', 'Trước'))}${nav(RULES[i + 1], L('Next', 'Sau'))}</div>`;
     $('favBtn').onclick = () => { const f = favs(); store.set('fav', JSON.stringify(f.includes(id) ? f.filter(x => x !== id) : [...f, id])); const k = !f.includes(id); $('favBtn').setAttribute('aria-pressed', k); $('favBtn').classList.toggle('pop', k); drawSide(id); };
+    if ($('sayBtn')) { sayLabel(); $('sayBtn').onclick = () => reading ? stopSay() : say(r); }
     if (!key) return scrollTo({ top: 0, behavior: 'instant' });
     const el = key === 'figs' ? $('figsAt') : [...$('view').querySelectorAll('[data-k]')].find(e => e.dataset.k === key);
     if (el) { // khoản dài hơn nửa màn hình: đặt đầu khoản ngay dưới thanh trên
@@ -424,6 +425,40 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
       el.scrollIntoView({ block: key === 'figs' || el.offsetHeight > innerHeight / 2 ? 'start' : 'center', behavior: 'instant' });
     }
   }
+  /* ---------- Đọc thành tiếng ----------
+     Dùng giọng đọc có sẵn trong máy. EN+VI thì mỗi khoản đọc tiếng Anh rồi tiếng Việt. Bảng số không đọc. */
+  let reading = null; // lượt đang đọc
+  const sayLabel = () => { $('sayBtn').innerHTML = `<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="margin-right:6px">${reading ? '<path d="M7 7h10v10H7z"/>' : '<path d="M4 9.5v5h4l5 4v-13l-5 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>'}</svg>${reading ? L('Stop', 'Dừng') : L('Listen', 'Nghe')}`; };
+  const unmark = () => document.querySelectorAll('.say').forEach(e => e.classList.remove('say'));
+  function stopSay() {
+    if (!reading) return;
+    reading = null; speechSynthesis.cancel(); unmark();
+    if ($('sayBtn')) sayLabel();
+  }
+  function say(r) {
+    const voices = speechSynthesis.getVoices(), msg = s => { $('sayMsg').textContent = s; $('sayMsg').hidden = !s; };
+    const want = ['en', 'vi'].filter(l => lang === 'both' || lang === l), miss = want.filter(l => voices.length && !voices.some(v => v.lang.toLowerCase().startsWith(l)));
+    msg(miss.length ? miss.map(l => l === 'vi' ? L('This device has no Vietnamese voice.', 'Máy chưa có giọng đọc tiếng Việt.') : L('This device has no English voice.', 'Máy chưa có giọng đọc tiếng Anh.')).join(' ') + ' ' + L('Add one in the device settings (text-to-speech).', 'Hãy thêm giọng trong phần cài đặt của máy (chuyển văn bản thành giọng nói).') : '');
+    const els = $('view').querySelectorAll('[data-k]'), list = [];
+    const add = (en, vi, el) => want.forEach(l => { // chia theo câu: có trình duyệt tự ngắt khi đọc một đoạn quá dài
+      if (!miss.includes(l)) for (const t of (l === 'en' ? en : vi).match(/.+?(?:[.;:](?=\s)|$)/g) || []) list.push({ t, l, el });
+    });
+    add(`${name(r.id)}. ${r.t[0]}`, r.t[1]);
+    r.p.forEach((p, i) => { if (p[0] !== 4 && p[2]) add(p[2], p[3], els[i]); });
+    if (!list.length) return;
+    const run = reading = {}; let i = 0, cur; sayLabel();
+    (function next() {
+      if (reading !== run) return;
+      const x = list[i++]; if (!x) return stopSay();
+      if (x.el !== cur) { unmark(); cur = x.el; cur.classList.add('say'); cur.scrollIntoView({ block: 'nearest' }); }
+      const u = run.u = new SpeechSynthesisUtterance(x.t); // giữ trong run để trình duyệt không xóa giữa chừng
+      u.lang = x.l === 'en' ? 'en-US' : 'vi-VN';
+      u.onend = next;
+      u.onerror = () => { if (reading === run) { stopSay(); msg(L('Could not read aloud on this device.', 'Máy không đọc được. Kiểm tra giọng đọc trong phần cài đặt của máy.')); } };
+      speechSynthesis.speak(u);
+    })();
+  }
+  if (window.speechSynthesis) { speechSynthesis.getVoices(); addEventListener('pagehide', stopSay); } // gọi trước để máy nạp danh sách giọng
   function drawFigs() {
     const g = [[L('Lights and shapes', 'Đèn và dấu hiệu'), f => +f.rules[0] >= 20 && +f.rules[0] < 32 || /^A[12]$/.test(f.rules[0])], [L('Situations', 'Tình huống tránh va'), f => +f.rules[0] < 20], [L('Sound signals', 'Âm hiệu'), f => +f.rules[0] >= 32], [L('Distress', 'Cấp cứu'), f => f.rules[0] === 'A4']];
     $('view').innerHTML = `<h2>${L('All figures', 'Tất cả hình minh họa')}</h2><p class="note">${L('Schematic, not to scale: lights are shown in their relative positions, and not all are visible from one direction. The letter in each light is its colour: R red, G green, W white, Y yellow.', 'Hình sơ đồ, không theo tỉ lệ: đèn được vẽ theo vị trí tương đối, và từ một hướng không nhìn thấy hết. Chữ trong đèn là màu: R đỏ, G xanh lục, W trắng, Y vàng.')}</p>` +
@@ -457,7 +492,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
   $('top').addEventListener('focusin', showBar);
   const hash = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; } };
   function route() {
-    showBar();
+    stopSay(); showBar();
     const h = hash(), q = h.startsWith('q=') ? h.slice(2) : '', [id, ...k] = h.split('/');
     document.body.classList.toggle('open', !!(q || id));
     if (q) return drawResults(q);
