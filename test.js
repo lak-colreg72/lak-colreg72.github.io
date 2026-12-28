@@ -22,7 +22,7 @@ for (const r of RULES) {
     // Các con số trong bản dịch phải trùng bản tiếng Anh
     if (p[0] !== 4 && p[0] !== 'h') {
       const nums = s => (s.replace(/(\d),(\d)/g, '$1.$2').match(/\d+(\.\d+)?/g) || []).sort().join(' ');
-      if (nums(p[2]) !== nums(p[3])) console.log(`Số khác nhau ở ${r.id} (${p[1]}):\n  EN ${nums(p[2])}\n  VI ${nums(p[3])}`);
+      assert.strictEqual(nums(p[3]), nums(p[2]), `Số khác nhau ở ${r.id} (${p[1]})`);
     }
   }
 }
@@ -44,6 +44,9 @@ for (const q of QUIZ) {
     for (const L of [(a, b) => a, (a, b) => b]) assert(!/undefined|NaN/.test(QUIZ.draw(q, L, i)), 'Hình câu hỏi lỗi: ' + q.id);
   });
 }
+// Câu TSS, đáp án "giữ vết đi vuông góc": vết đi trên mặt đất phải đúng là vuông góc với tuyến
+const tss = QUIZ.find(q => q.id === 'tss'), track = QUIZ.run(tss, 1).tr[0];
+assert(Math.abs(track[track.length - 1][0] - track[Math.round((tss.ask + 1) / .05)][0]) < 1, 'Vết đi câu TSS không vuông góc');
 // Phiên bản ở sw.js và index.html phải trùng nhau
 const v = (f, re) => fs.readFileSync(__dirname + '/' + f, 'utf8').match(re)[1];
 assert.strictEqual(v('sw.js', /VERSION = '([^']+)'/), v('index.html', /APP_VER = '([^']+)'/));

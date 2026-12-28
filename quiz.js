@@ -16,7 +16,7 @@ const QUIZ = (() => {
       a: [['No risk, because the bearing is steady.', 'An toàn, vì phương vị ổn định.'], ['Risk of collision exists.', 'Có nguy cơ đâm va.'], ['It is too early to say, so wait until she is close.', 'Chưa kết luận được, chờ tàu kia tới gần rồi tính.']], ok: 1,
       why: ['Rule 7(d): risk is deemed to exist if the compass bearing of an approaching vessel does not appreciably change. If in doubt, assume the risk exists: Rule 7(a). Here she is on your starboard side, so you give way under Rule 15.', 'Rule 7(d): phương vị la bàn của tàu đang đến gần không thay đổi rõ rệt thì phải coi là có nguy cơ đâm va. Nghi ngờ cũng coi là có: Rule 7(a). Ở đây tàu kia nằm bên mạn phải của bạn nên bạn nhường đường theo Rule 15.'],
       alt: { 0: { out: ['You kept going on a steady bearing, and the two vessels met.', 'Bạn đi tiếp trong khi phương vị không đổi, và hai tàu gặp nhau tại một điểm.'] },
-        2: { m: [[2.7, 4, 85]], out: ['You waited, then turned late: she passes far too close.', 'Bạn chờ rồi mới đổi hướng nên quá muộn: hai tàu qua nhau quá gần.'] } },
+        2: { m: [[2.7, 4, 85]], snd: 's', out: ['You waited, then turned late: she passes far too close.', 'Bạn chờ rồi mới đổi hướng nên quá muộn: hai tàu qua nhau quá gần.'] } },
       s: [{ c: 'own', x: 150, y: 270, h: 0, v: 20, m: [[0, 1.5, 70], [4, 5.5, 0]] }, { c: 'oth', x: 259, y: 140, h: 290, v: 13.7 }] },
     { id: 'headon', k: '14/a', see: 'headon', snd: 's', ask: 3, end: 11,
       q: ['Night. A power-driven vessel is right ahead: her masthead lights are in line and you see both sidelights. What do you do?', 'Ban đêm, một tàu máy ở ngay trước mũi: bạn thấy các đèn cột thẳng hàng và cả hai đèn mạn. Bạn làm gì?'],
@@ -46,12 +46,12 @@ const QUIZ = (() => {
       alt: { 1: { m: [[0, 1.5, -45]], o: [[[.4, 1.8, 140]]], snd: 'ss', out: ['She finally altered to starboard while you altered to port: you turned towards each other.', 'Đúng lúc bạn đổi sang trái thì tàu kia mới đổi sang phải: hai tàu quay vào nhau.'] },
         2: { out: ['She never acted. Rule 17(b) required you to act as well.', 'Tàu kia không hề tránh. Rule 17(b) bắt buộc bạn cũng phải hành động.'] } },
       s: [{ c: 'own', h: 0, v: 20, m: [[0, 1.6, 100]] }, { c: 'oth', h: 90, v: 17 }] },
-    { id: 'overtake', k: '13/d', see: 'stern', ask: 3, end: 11,
+    { id: 'overtake', k: '13/d', see: 'stern', snd: 's', ask: 3, end: 11,
       q: ['Night. You are faster and come up from astern, seeing only her sternlight. Who keeps clear, and until when?', 'Ban đêm, bạn chạy nhanh hơn và tới gần từ phía sau, chỉ thấy đèn lái của tàu kia. Ai phải tránh, và tới khi nào?'],
       a: [['She does, because she is slower.', 'Tàu kia, vì chạy chậm hơn.'], ['You do, but once abeam it becomes a crossing situation.', 'Bạn, nhưng khi lên ngang thì chuyển thành tình huống cắt hướng.'], ['You do, until you are finally past and clear.', 'Bạn, cho tới khi đã hoàn toàn đi qua và ở xa.']], ok: 2,
       why: ['Rule 13(a): the overtaking vessel keeps out of the way. Rule 13(d): a later change of bearing does not make you a crossing vessel.', 'Rule 13(a): tàu vượt phải nhường đường. Rule 13(d): phương vị thay đổi sau đó không biến bạn thành tàu cắt hướng.'],
       alt: { 0: { out: ['The vessel ahead keeps her course and speed, and you run into her stern.', 'Tàu trước giữ nguyên hướng và tốc độ, bạn đâm vào lái tàu đó.'] },
-        1: { m: [[0, .9, 45], [1.7, 2.6, 0], [4, 5, -60]], out: ['Once abeam you stopped keeping clear and cut across her bow.', 'Lên ngang rồi bạn không tránh nữa mà cắt vào trước mũi tàu kia.'] } },
+        1: { m: [[0, .9, 45], [1.7, 2.6, 0], [4, 5, -60]], snd: 's', out: ['Once abeam you stopped keeping clear and cut across her bow.', 'Lên ngang rồi bạn không tránh nữa mà cắt vào trước mũi tàu kia.'] } },
       s: [{ c: 'own', x: 165, y: 288, h: 0, v: 27, m: [[0, .9, 55], [1.9, 2.8, 0]] }, { c: 'oth', x: 165, y: 160, h: 0, v: 9 }] },
     { id: 'narrow', k: '9/e/i', see: 0, snd: 'llss', ask: 3, end: 10,
       bg: L => `<path d="M10,0H95V300H10Q0,300 0,290V10Q0,0 10,0zM330,0H250V300H330Q340,300 340,290V10Q340,0 330,0z" ${land}/>`,
@@ -70,13 +70,13 @@ const QUIZ = (() => {
         2: { m: [[0, 2.4, 90]], snd: 's', ground: 2.6, out: ['Cutting the corner puts you on the bank, and nobody knows you are there.', 'Cắt góc làm bạn mắc cạn ở bờ trong, và không ai biết bạn đang ở đó.'] } },
       s: [{ c: 'own', x: 142, y: 300, h: 0, v: 26, m: [[.85, 5.56, 90]] }, { c: 'oth', x: 420, y: 78, h: 270, v: 26, m: [[4.7, 12.07, 180]] }] },
     { id: 'tss', k: '10/c', see: 0, cur: 7, ask: 2.5, end: 12,
-      bg: L => `<rect y="138" width="340" height="24" fill="var(--zone)" opacity=".6"/><path d="M0,62H340M0,238H340" stroke="var(--zone)" stroke-width="2" stroke-dasharray="10 6"/><path d="M300,80H262M40,220H78M269,75l-7,5l7,5M71,215l7,5l-7,5" stroke="var(--ink)" stroke-width="2" fill="none" opacity=".6"/>` + txt(332, 154, L('Separation zone', 'Dải phân cách'), 'text-anchor="end" style="font-size:11px"') + '<path d="M14,26H64M56,20l8,6l-8,6" stroke="var(--own)" stroke-width="3" fill="none"/>' + txt(14, 46, L('Current', 'Dòng chảy'), LEFT + ' ' + small),
+      bg: L => `<rect y="138" width="340" height="24" fill="var(--zone)" opacity=".6"/><path d="M0,62H340M0,238H340" stroke="var(--zone)" stroke-width="2" stroke-dasharray="10 6"/><path d="M300,80H262M12,220H50M269,75l-7,5l7,5M43,215l7,5l-7,5" stroke="var(--ink)" stroke-width="2" fill="none" opacity=".6"/>` + txt(332, 154, L('Separation zone', 'Dải phân cách'), 'text-anchor="end" style="font-size:11px"') + '<path d="M14,26H64M56,20l8,6l-8,6" stroke="var(--own)" stroke-width="3" fill="none"/>' + txt(14, 46, L('Current', 'Dòng chảy'), LEFT + ' ' + small),
       q: ['You are obliged to cross the lanes of a traffic separation scheme, with a current setting along them. How do you cross?', 'Bạn buộc phải cắt ngang các tuyến của hệ thống phân luồng (TSS), có dòng chảy dọc theo tuyến. Cắt thế nào?'],
       a: [['At a small angle, to go with the flow.', 'Cắt xiên góc nhỏ cho xuôi dòng giao thông.'], ['Keep the track over the ground at right angles, whatever the heading.', 'Giữ vết đi trên mặt đất vuông góc, mũi tàu hướng nào cũng được.'], ['On a heading as nearly as practicable at right angles to the traffic flow.', 'Giữ mũi tàu càng gần vuông góc với dòng giao thông càng tốt.']], ok: 2,
       why: ['Rule 10(c) speaks of the heading, not the track over the ground, so do not crab to correct for the current. Crossing gives no priority: Rule 10(a) keeps the other Rules in force. A small angle is for joining or leaving a lane: Rule 10(b).', 'Rule 10(c) tính theo mũi tàu (heading), không theo vết đi trên mặt đất, nên không bù dòng chảy làm lệch mũi. Cắt ngang không được ưu tiên gì: theo Rule 10(a), các Quy tắc khác vẫn áp dụng. Góc nhỏ chỉ dùng khi nhập hoặc rời tuyến: Rule 10(b).'],
       alt: { 0: { m: [[0, 1, 62]], out: ['At a small angle you stay in the lanes much longer, and other vessels cannot tell whether you are crossing or following the lane.', 'Cắt xiên thì bạn ở trong tuyến lâu hơn nhiều, tàu khác khó biết bạn đang cắt ngang hay đi theo tuyến.'] },
-        1: { m: [[0, 1, -25]], out: ['The track is at right angles, but your heading is not: vessels in the lane see a misleading aspect, and you cross more slowly.', 'Vết đi thì vuông góc nhưng mũi tàu thì không: tàu trong tuyến nhìn góc mạn của bạn dễ hiểu sai, và bạn cắt qua chậm hơn.'] } },
-      s: [{ c: 'own', x: 120, y: 285, h: 0, v: 22 }, { c: 'oth', x: 170, y: 200, h: 90, v: 12 }, { c: 'oth', x: 330, y: 100, h: 270, v: 16 }] },
+        1: { m: [[0, 1, -18.6]], out: ['The track is at right angles, but your heading is not: vessels in the lane see a misleading aspect, and you cross more slowly.', 'Vết đi thì vuông góc nhưng mũi tàu thì không: tàu trong tuyến nhìn góc mạn của bạn dễ hiểu sai, và bạn cắt qua chậm hơn.'] } },
+      s: [{ c: 'own', x: 60, y: 285, h: 0, v: 22 }, { c: 'oth', x: 170, y: 200, h: 90, v: 12 }, { c: 'oth', x: 330, y: 100, h: 270, v: 16 }] },
     { id: 'sailpower', k: '18/a', see: 0, ask: 3, end: 13, meet: [170, 120, 8],
       q: ['Open sea. You are power-driven. A sailing vessel is crossing from your port side with risk of collision. Who gives way?', 'Ngoài biển rộng, bạn là tàu máy. Một tàu buồm cắt hướng từ mạn trái của bạn, có nguy cơ đâm va. Ai nhường?'],
       a: [['She does, because you are on her starboard side.', 'Tàu buồm, vì bạn ở bên mạn phải của họ.'], ['You do, because a power-driven vessel gives way to a sailing vessel.', 'Bạn, vì tàu máy phải nhường tàu buồm.'], ['Both alter course to starboard.', 'Cả hai cùng đổi hướng sang phải.']], ok: 1,
@@ -88,7 +88,7 @@ const QUIZ = (() => {
       q: ['By day, the vessel ahead shows three shapes in a vertical line: ball, diamond, ball. What is she, and what do you do?', 'Ban ngày, tàu phía trước trưng ba dấu hiệu xếp dọc: cầu, thoi, cầu. Đó là tàu gì, và bạn làm gì?'],
       a: [['Restricted in her ability to manoeuvre: you keep out of her way.', 'Tàu bị hạn chế khả năng điều động (RAM): bạn nhường đường.'], ['Aground: you may pass close to her.', 'Tàu mắc cạn: có thể đi sát bên.'], ['Constrained by her draught: she gives way to you.', 'Tàu bị khống chế bởi mớn nước (CBD): tàu đó nhường bạn.']], ok: 0,
       why: ['Rule 27(b): ball, diamond, ball means restricted in her ability to manoeuvre. Rule 18(a): you keep out of her way. A vessel aground shows three balls (Rule 30); constrained by draught, a cylinder (Rule 28).', 'Rule 27(b): cầu, thoi, cầu là tàu bị hạn chế khả năng điều động. Rule 18(a): bạn phải nhường đường. Tàu mắc cạn trưng ba quả cầu (Rule 30); tàu bị khống chế bởi mớn nước trưng hình trụ (Rule 28).'],
-      alt: { 1: { m: [[0, .7, 12], [1.6, 2.3, 0]], out: ['You pass much too close to a vessel that cannot get out of your way, perhaps with divers or gear in the water.', 'Bạn đi quá sát một tàu không thể tránh bạn, có thể đang có thợ lặn hoặc thiết bị dưới nước.'] },
+      alt: { 1: { m: [[0, .7, 12], [1.6, 2.3, 0]], snd: 's', out: ['You pass much too close to a vessel that cannot get out of your way, perhaps with divers or gear in the water.', 'Bạn đi quá sát một tàu không thể tránh bạn, có thể đang có thợ lặn hoặc thiết bị dưới nước.'] },
         2: { out: ['She cannot get out of your way.', 'Tàu đó không có khả năng tránh bạn.'] } },
       s: [{ c: 'own', x: 170, y: 285, h: 0, v: 20, m: [[0, 1.2, 45], [3, 4.2, 0]] }, { c: 'oth', x: 172, y: 105, h: 270, v: 3 }] },
     { id: 'sails', k: '12/a/i', see: 0, ask: 3, end: 11, meet: [170, 90, 8],
@@ -165,7 +165,7 @@ const QUIZ = (() => {
       all('tr')[i].setAttribute('points', p.filter((_, j) => j <= k && j % 4 === 0).map(c => n(c[0]) + ',' + n(c[1])).join(' '));
     });
     const [x, y] = r.tr[0][k];
-    $('me').setAttribute('transform', `translate(${n(x + 18)},${n(y + 16)})`);
+    $('me').setAttribute('transform', `translate(${n(x > 295 ? x - 42 : x + 18)},${n(y + 16)})`);
     if (q.bear) $('bear').setAttribute('d', [0, 1.5, 3].filter(b => b <= t + .01).map(b => r.tr.map((p, i) => (i ? 'L' : 'M') + p[Math.round(b / DT)].slice(0, 2).map(n).join(',')).join('')).join(''));
     if ($('snd')) $('snd').setAttribute('visibility', t > q.ask + .01 ? 'visible' : 'hidden');
     if ($('res')) {

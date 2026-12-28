@@ -325,7 +325,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
 <script src="quiz.js"></script>
 <script>
 (() => {
-  const APP_VER = 'colreg-v19'; // luôn tăng cùng VERSION trong sw.js
+  const APP_VER = 'colreg-v20'; // luôn tăng cùng VERSION trong sw.js
   // Các nghị quyết sửa đổi đã nằm trong nội dung app. Cập nhật nội dung theo nghị quyết mới thì thêm số vào đây.
   const KNOWN = ['A.464(XII)', 'A.626(15)', 'A.678(16)', 'A.736(18)', 'A.910(22)', 'A.1004(25)', 'A.1085(28)'];
   const IMO_URL = 'https://www.imo.org/en/About/Conventions/Pages/COLREG.aspx';
@@ -354,9 +354,9 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
     const cut = []; // [đầu, cuối, thẻ mở, thẻ đóng]
     for (const k of terms) for (const i of at(s, k)) if (!cut.some(c => i < c[1] && i + k.t.length > c[0])) cut.push([i, i + k.t.length, '<mark>', '</mark>']);
     for (const m of s.matchAll(/Rules? \d+(?:, \d+)* (?:and|và) \d+/g)) for (const d of m[0].matchAll(/\d+/g)) { const a = m.index + d.index, b = a + d[0].length; if (byId[d[0]] && !cut.some(c => a < c[1] && b > c[0])) cut.push([a, b, `<a href="#${d[0]}">`, '</a>']); }
-    for (const m of s.matchAll(/Rule (\d+)(?:\(([a-z])\))?|Annex (IV|III|II|I)\b/g)) {
-      const id = m[1] || 'A' + { I: 1, II: 2, III: 3, IV: 4 }[m[3]], a = m.index, b = a + m[0].length;
-      if (byId[id] && !cut.some(c => a < c[1] && b > c[0])) cut.push([a, b, `<a href="#${id}${m[2] ? '/' + m[2] : ''}">`, '</a>']);
+    for (const m of s.matchAll(/Rule (\d+)(?:\(([a-z])\)(?:\(([ivx]+)\))?)?|Annex (IV|III|II|I)\b/g)) {
+      const id = m[1] || 'A' + { I: 1, II: 2, III: 3, IV: 4 }[m[4]], a = m.index, b = a + m[0].length;
+      if (byId[id] && !cut.some(c => a < c[1] && b > c[0])) cut.push([a, b, `<a href="#${id}${m[2] ? '/' + m[2] : ''}${m[3] ? '/' + m[3] : ''}">`, '</a>']);
     }
     let o = '', p = 0;
     for (const [a, b, x, y] of cut.sort((u, v) => u[0] - v[0])) { o += esc(s.slice(p, a)) + x + esc(s.slice(a, b)) + y; p = b; }
@@ -385,7 +385,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
   function search(q) {
     const l = low(q).trim().replace(/\s+/g, ' ').replace(/maneuver/g, 'manoeuvr').replace(/look ?out/g, 'look-out').replace(/(\d),(\d)/g, '$1.$2'), s = norm(l);
     if (!l) return { titles: [], hits: [], ts: [] };
-    const m = s.match(/^(?:rule|quy tac|dieu|r)?\s*(\d{1,2})\s*\(?([a-z])?\)?\s*\(?([ivx]+)?\)?$/);
+    const m = s.match(/^(?:rules?|quy tac|dieu|r)?\s*(\d{1,2})\s*\(?([a-z])?\)?\s*\(?([ivx]+)?\)?$/);
     const k = m && [m[2], m[3]].filter(Boolean).join('/');
     if (m && byId[m[1]] && (!k || byId[m[1]].p.some(p => p.key === k))) return { rule: m[1] + (k ? '/' + k : '') }; // "50 m", "12 m" không phải số Rule
     const an = s.match(/^(?:annex|phu luc)\s*(iv|iii|ii|i|[1-4])$/);
@@ -482,7 +482,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
     const head = `<div class="qq ${lang}">${both(q.q)}</div>`, good = mine === q.ok;
     $('view').innerHTML = `<h2>${L('Practice situations', 'Luyện tình huống')}</h2><p class="qn">${L('Question', 'Câu')} ${n}/${QUIZ.length} · ${L('Correct', 'Đúng')} ${right}/${all}</p>
       <figure class="qf"></figure><div class="chips" style="margin-top:10px"><button id="qPlay">${done && !good ? L('Replay your choice', 'Xem lại lựa chọn của bạn') : L('Replay', 'Xem lại')}</button>${done && !good ? `<button id="qRight">${L('See the correct action', 'Xem cách đúng')}</button>` : ''}</div>
-      <div role="status">${done ? `<div class="note qw ${lang}"><b>${good ? L('Correct.', 'Đúng.') : L('Not correct.', 'Chưa đúng.')}</b>${good ? '' : both(q.alt[mine].out.map(hl))}${both(q.why.map(hl))}</div>` : ''}${all === QUIZ.length ? `<div class="note"><b>${L('Finished', 'Đã làm hết')}: ${right}/${all}.</b> <button id="qAgain">${L('Start again', 'Làm lại từ đầu')}</button></div>` : ''}</div>
+      <div role="status">${done ? `<div class="note qw ${lang}" tabindex="-1"><b>${good ? L('Correct.', 'Đúng.') : L('Not correct.', 'Chưa đúng.')}</b>${good ? '' : both(q.alt[mine].out.map(hl))}${both(q.why.map(hl))}</div>` : ''}${all === QUIZ.length ? `<div class="note"><b>${L('Finished', 'Đã làm hết')}: ${right}/${all}.</b> <button id="qAgain">${L('Start again', 'Làm lại từ đầu')}</button></div>` : ''}</div>
       ${head}
       ${q.a.map((a, i) => `<button class="opt${done && i === q.ok ? ' ok' : done && i === mine ? ' no' : ''}" ${done ? 'disabled' : ''}><b>${done && i === q.ok ? '✓' : done && i === mine ? '✗' : 'ABC'[i]}</b><span class="${lang}">${both(a)}</span></button>`).join('')}
       <div class="nav">${n > 1 ? `<a href="#quiz/${n - 1}"><small>${L('Previous', 'Trước')}</small>${L('Question', 'Câu')} ${n - 1}</a>` : '<span style="flex:1"></span>'}${n < QUIZ.length ? `<a href="#quiz/${n + 1}"><small>${L('Next', 'Sau')}</small>${L('Question', 'Câu')} ${n + 1}</a>` : '<span style="flex:1"></span>'}</div>
@@ -497,7 +497,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
     };
     $('qPlay').onclick = () => play(mine, 0);
     if ($('qRight')) $('qRight').onclick = () => play(q.ok, q.ask);
-    $('view').querySelectorAll('.opt').forEach((b, i) => { b.onclick = () => { picked[n] = i; drawQuiz(n); }; });
+    $('view').querySelectorAll('.opt').forEach((b, i) => { b.onclick = () => { picked[n] = i; drawQuiz(n); $('view').querySelector('.qw').focus({ preventScroll: true }); }; }); // giữ con trỏ bàn phím ở lời giải
     if ($('qAgain')) $('qAgain').onclick = () => { picked = []; if (n === 1) drawQuiz(1); else location.hash = 'quiz/1'; };
     play(mine, done ? q.ask : 0, calm.matches);
     showBar(); scrollTo({ top: 0, behavior: 'instant' });
@@ -594,7 +594,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
     return { st, live, fresh, state: fresh.length ? 'new' : !live || age > 30 ? 'bad' : 'ok' };
   }
   $('updBtn').onclick = async () => {
-    const d = $('dlg'), needKey = !$('userCount').hidden && !store.get('key'); // chỉ chủ app, trên máy chưa có khóa
+    const d = $('dlg'), needKey = !$('userCount').hidden && !store.get('key') && navigator.onLine; // chỉ chủ app, trên máy chưa có khóa. Offline mà mở màn hình đăng nhập thì app bị khóa
     const show = h => { d.innerHTML = `<h2 id="dlgT">${L('COLREG updates', 'Cập nhật COLREG')}</h2>${h}<div class="row">${needKey ? `<button id="dlgK">${L('Sign in again to see the user count', 'Đăng nhập lại để hiện số người dùng')}</button>` : ''}<button id="dlgX">${L('Close', 'Đóng')}</button></div>`; $('dlgX').onclick = () => d.close(); if (needKey) $('dlgK').onclick = () => { d.close(); gateOpen(); }; };
     show(`<p role="status">${L('Checking…', 'Đang kiểm tra…')}</p>`); d.showModal();
     const [c] = await Promise.all([checkLaw(), checkApp()]);
