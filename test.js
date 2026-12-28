@@ -32,7 +32,19 @@ for (const f of FIGS) {
   assert(f.rules.every(i => ids.has(i)), 'Hình trỏ sai: ' + f.id);
   for (const L of [(a, b) => a, (a, b) => b]) for (const s of f.draw(L)) assert(s.startsWith('<svg') && !/undefined|NaN/.test(s), 'Hình lỗi: ' + f.id);
 }
+// Luyện tình huống: trỏ tới khoản có thật, đáp án hợp lệ, đáp án sai nào cũng có diễn biến, cách điều động đúng không để hai tàu quá gần
+global.FIGS = FIGS;
+const { QUIZ } = require('./quiz.js');
+for (const q of QUIZ) {
+  assert(ids.has(q.k.split('/')[0]), 'Câu hỏi trỏ sai: ' + q.id);
+  assert(q.a.length === 3 && q.a[q.ok] && [q.q, q.why, ...q.a].every(x => x.length === 2 && x[0] && x[1]), 'Câu hỏi lỗi: ' + q.id);
+  assert(QUIZ.run(q, q.ok).min > 40, 'Cách đúng mà hai tàu quá gần: ' + q.id);
+  q.a.forEach((_, i) => {
+    assert(i === q.ok ? !q.alt[i] : q.alt[i].out[0] && q.alt[i].out[1], `Thiếu diễn biến đáp án ${i}: ${q.id}`);
+    for (const L of [(a, b) => a, (a, b) => b]) assert(!/undefined|NaN/.test(QUIZ.draw(q, L, i)), 'Hình câu hỏi lỗi: ' + q.id);
+  });
+}
 // Phiên bản ở sw.js và index.html phải trùng nhau
 const v = (f, re) => fs.readFileSync(__dirname + '/' + f, 'utf8').match(re)[1];
 assert.strictEqual(v('sw.js', /VERSION = '([^']+)'/), v('index.html', /APP_VER = '([^']+)'/));
-console.log('OK:', RULES.length, 'mục,', RULES.reduce((n, r) => n + r.p.length, 0), 'khoản,', FIGS.length, 'hình');
+console.log('OK:', RULES.length, 'mục,', RULES.reduce((n, r) => n + r.p.length, 0), 'khoản,', FIGS.length, 'hình,', QUIZ.length, 'tình huống');

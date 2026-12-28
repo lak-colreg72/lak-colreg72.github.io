@@ -103,6 +103,8 @@
   .nav a small{display:block;color:var(--fg2)} .nav a:last-child{text-align:right}
   .res a{display:block;padding:10px 8px;border-radius:8px;color:var(--fg);text-decoration:none} .res a:hover{background:var(--muted)}
   .res b{color:var(--accent)} .res p{margin:2px 0 0;color:var(--fg2);font-size:14.5px}
+  .qn{margin:4px 0 12px;color:var(--fg2)} .qf svg{max-width:480px} .qq{margin:14px 0 4px;font-size:17px;font-weight:600;max-width:72ch} .qq p,.opt p,.qw p{margin:0} .qq .vi,.opt .vi{font-weight:400} .qq p+p,.opt p+p,.qw p{margin-top:5px}
+  .opt{display:flex;gap:12px;width:100%;max-width:72ch;margin-top:10px;text-align:left} .opt b{flex:none;width:18px;color:var(--accent)} .opt:disabled{cursor:default} .opt.ok{border:2px solid var(--accent)} .opt.no{border:2px solid var(--err)} .opt.no b{color:var(--err)} .qw{color:var(--fg);max-width:72ch}
   dialog{background:var(--card);color:var(--fg);border:1px solid var(--border);border-radius:14px;padding:20px;max-width:520px;width:calc(100% - 24px)}
   dialog::backdrop{background:rgba(0,0,0,.65)}
   dialog h2{font-size:20px} dialog .st{margin:12px 0;font-size:17px;font-weight:600} .st.ok{color:var(--accent)} .st.new{color:var(--warn)} .st.bad{color:var(--err)}
@@ -316,9 +318,10 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
 
 <script src="rules.js"></script>
 <script src="figures.js"></script>
+<script src="quiz.js"></script>
 <script>
 (() => {
-  const APP_VER = 'colreg-v17'; // luôn tăng cùng VERSION trong sw.js
+  const APP_VER = 'colreg-v18'; // luôn tăng cùng VERSION trong sw.js
   // Các nghị quyết sửa đổi đã nằm trong nội dung app. Cập nhật nội dung theo nghị quyết mới thì thêm số vào đây.
   const KNOWN = ['A.464(XII)', 'A.626(15)', 'A.678(16)', 'A.736(18)', 'A.910(22)', 'A.1004(25)', 'A.1085(28)'];
   const IMO_URL = 'https://www.imo.org/en/About/Conventions/Pages/COLREG.aspx';
@@ -396,7 +399,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
   const title = r => lang === 'en' ? r.t[0] : r.t[1];
   const fig = f => `<figure>${f.draw(L).join('')}<figcaption><b>${L(...f.t)}</b><span>${L(...f.c)}</span></figcaption></figure>`;
   const item = (r, cur) => `<a href="#${r.id}" ${cur === r.id ? 'aria-current="page"' : ''}><b>${short(r.id)}</b><span>${lang === 'both' ? `${r.t[0]}<small lang="vi">${r.t[1]}</small>` : title(r)}</span></a>`;
-  const QUICK = [['14', 'Head-on', 'Đối hướng'], ['15', 'Crossing', 'Cắt hướng'], ['13', 'Overtaking', 'Vượt'], ['18', 'Who gives way', 'Ai nhường ai'], ['19', 'Restricted visibility', 'Tầm nhìn hạn chế'], ['9', 'Narrow channel', 'Luồng hẹp'], ['10', 'TSS', 'Phân luồng TSS'], ['6', 'Safe speed', 'Tốc độ an toàn'],
+  const QUICK = [['quiz', 'Practice situations', 'Luyện tình huống'], ['14', 'Head-on', 'Đối hướng'], ['15', 'Crossing', 'Cắt hướng'], ['13', 'Overtaking', 'Vượt'], ['18', 'Who gives way', 'Ai nhường ai'], ['19', 'Restricted visibility', 'Tầm nhìn hạn chế'], ['9', 'Narrow channel', 'Luồng hẹp'], ['10', 'TSS', 'Phân luồng TSS'], ['6', 'Safe speed', 'Tốc độ an toàn'],
     ['figs', 'Lights and shapes', 'Đèn và dấu hiệu'], ['34', 'Whistle signals', 'Tín hiệu còi'], ['35', 'Fog signals', 'Âm hiệu sương mù'], ['A4', 'Distress', 'Cấp cứu']];
 
   function drawSide(cur) {
@@ -465,6 +468,36 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
       g.map(([t, f]) => `<h3>${t}</h3><div class="figs">${FIGS.filter(f).map(x => fig(x) .replace('<figcaption>', `<figcaption><a href="#${x.rules[0]}">${name(x.rules[0])}</a> `)).join('')}</div>`).join('');
     scrollTo({ top: 0, behavior: 'instant' });
   }
+  /* ---------- Luyện tình huống (quiz.js) ----------
+     Hình chạy tới lúc phải quyết định thì dừng để hỏi; trả lời xong chạy tiếp theo đúng phương án đã chọn, kể cả sai. Kết quả chỉ giữ tới khi đóng app. */
+  let anim = 0, picked = []; // anim đổi số thì hoạt hình cũ tự dừng
+  const calm = matchMedia('(prefers-reduced-motion:reduce)');
+  function drawQuiz(n) {
+    n = Math.min(Math.max(1, Math.floor(n)), QUIZ.length);
+    const q = QUIZ[n - 1], mine = picked[n], done = mine !== undefined, right = QUIZ.filter((x, i) => picked[i + 1] === x.ok).length, all = QUIZ.filter((x, i) => picked[i + 1] !== undefined).length;
+    const head = `<div class="qq ${lang}">${both(q.q)}</div>`, good = mine === q.ok;
+    $('view').innerHTML = `<h2>${L('Practice situations', 'Luyện tình huống')}</h2><p class="qn">${L('Question', 'Câu')} ${n}/${QUIZ.length} · ${L('Correct', 'Đúng')} ${right}/${all}</p>
+      <figure class="qf"></figure><div class="chips" style="margin-top:10px"><button id="qPlay">${done && !good ? L('Replay your choice', 'Xem lại lựa chọn của bạn') : L('Replay', 'Xem lại')}</button>${done && !good ? `<button id="qRight">${L('See the correct action', 'Xem cách đúng')}</button>` : ''}</div>
+      <div role="status">${done ? `<div class="note qw ${lang}"><b>${good ? L('Correct.', 'Đúng.') : L('Not correct.', 'Chưa đúng.')}</b>${good ? '' : both(q.alt[mine].out.map(hl))}${both(q.why.map(hl))}</div>` : ''}${all === QUIZ.length ? `<div class="note"><b>${L('Finished', 'Đã làm hết')}: ${right}/${all}.</b> <button id="qAgain">${L('Start again', 'Làm lại từ đầu')}</button></div>` : ''}</div>
+      ${head}
+      ${q.a.map((a, i) => `<button class="opt${done && i === q.ok ? ' ok' : done && i === mine ? ' no' : ''}" ${done ? 'disabled' : ''}><b>${done && i === q.ok ? '✓' : done && i === mine ? '✗' : 'ABC'[i]}</b><span class="${lang}">${both(a)}</span></button>`).join('')}
+      <div class="nav">${n > 1 ? `<a href="#quiz/${n - 1}"><small>${L('Previous', 'Trước')}</small>${L('Question', 'Câu')} ${n - 1}</a>` : '<span style="flex:1"></span>'}${n < QUIZ.length ? `<a href="#quiz/${n + 1}"><small>${L('Next', 'Sau')}</small>${L('Question', 'Câu')} ${n + 1}</a>` : '<span style="flex:1"></span>'}</div>
+      <p class="note">${hl(L('Simplified for study, not to scale. In practice consider all the circumstances: Rule 2.', 'Tình huống đơn giản hóa để học, không theo tỉ lệ. Thực tế phải xét mọi hoàn cảnh: Rule 2.'))}</p>`;
+    const el = $('view').querySelector('.qf');
+    // chạy diễn biến của đáp án a từ giây from; still = chỉ hiện hình cuối
+    const play = (a, from, still) => {
+      const id = ++anim, t0 = performance.now(), to = done ? QUIZ.run(q, a).end : q.ask;
+      el.innerHTML = QUIZ.draw(q, L, a);
+      if (still) { QUIZ.show(q, el, from, a); return QUIZ.show(q, el, to, a); }
+      (function f() { if (id !== anim) return; const t = Math.min(to, from + (performance.now() - t0) / 1000); QUIZ.show(q, el, t, a); if (t < to) requestAnimationFrame(f); })();
+    };
+    $('qPlay').onclick = () => play(mine, 0);
+    if ($('qRight')) $('qRight').onclick = () => play(q.ok, q.ask);
+    $('view').querySelectorAll('.opt').forEach((b, i) => { b.onclick = () => { picked[n] = i; drawQuiz(n); }; });
+    if ($('qAgain')) $('qAgain').onclick = () => { picked = []; if (n === 1) drawQuiz(1); else location.hash = 'quiz/1'; };
+    play(mine, done ? q.ask : 0, calm.matches);
+    showBar(); scrollTo({ top: 0, behavior: 'instant' });
+  }
   function drawResults(q) {
     const s = search(q);
     if (s.rule) { terms = []; const [id, ...k] = s.rule.split('/'); drawSide(id); return drawRule(id, k.join('/')); }
@@ -492,12 +525,13 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
   $('top').addEventListener('focusin', showBar);
   const hash = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; } };
   function route() {
-    stopSay(); showBar();
+    stopSay(); anim++; showBar();
     const h = hash(), q = h.startsWith('q=') ? h.slice(2) : '', [id, ...k] = h.split('/');
     document.body.classList.toggle('open', !!(q || id));
     if (q) return drawResults(q);
     drawSide(id);
     if (id === 'figs') drawFigs();
+    else if (id === 'quiz') { terms = []; drawQuiz(+k[0] || 1); }
     else if (byId[id]) drawRule(id, k.join('/'));
     else { terms = []; drawFigs(); } // màn hình rộng: trang đầu hiện bộ hình ở cột phải
   }
