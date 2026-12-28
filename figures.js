@@ -170,6 +170,7 @@ const FIGS = (() => {
       ['l', L('VHF 70, MF/HF', 'VHF 70, MF/HF'), big('DSC')], ['m', L('Ship earth station', 'Đài vệ tinh'), big('INMARSAT')], ['n', L('Radio beacon', 'Phao vô tuyến'), big('EPIRB')], ['o', L('Radar transponder', 'Phát đáp radar'), big('SART')]];
     return [svg(340, 500, it.map(([k, s, b], i) => `<g transform="translate(${8 + (i % 3) * 109},${8 + Math.floor(i / 3) * 98})"><rect width="104" height="92" rx="8" fill="var(--hull)" opacity=".55"/>${b}` + txt(52, 82, `(${k}) ${s}`, 'style="font-size:10.5px"') + '</g>').join(''))];
   });
+  F.kit = { svg, txt, top, lamp, shape }; // quiz.js dùng chung nét vẽ
   return F;
 })();
 if (typeof module !== 'undefined') module.exports = { FIGS };
