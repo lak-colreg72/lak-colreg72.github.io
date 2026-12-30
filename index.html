@@ -341,6 +341,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
   <label><input type="radio" name="theme" value="poppy"><i style="--a:#070201;--b:#B5DFF5;--c:#E1081F"></i></label>
 </fieldset>
 <label class="sw"><input type="checkbox" role="switch" id="fx"><i></i><span id="fxT"></span></label>
+<div class="chips" style="justify-content:center;margin-top:12px"><a id="ext" href="https://khangdang90.github.io/celestial-azimuth/" target="_blank" rel="noopener"></a></div>
 <footer class="sign">© 2026 Khang Dang &middot; v1.21</footer>
 <button id="updBar" class="primary" hidden></button>
 <dialog id="dlg" aria-labelledby="dlgT"></dialog>
@@ -350,7 +351,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
 <script src="quiz.js"></script>
 <script>
 (() => {
-  const APP_VER = 'colreg-v21'; // luôn tăng cùng VERSION trong sw.js
+  const APP_VER = 'colreg-v22'; // luôn tăng cùng VERSION trong sw.js
   // Các nghị quyết sửa đổi đã nằm trong nội dung app. Cập nhật nội dung theo nghị quyết mới thì thêm số vào đây.
   const KNOWN = ['A.464(XII)', 'A.626(15)', 'A.678(16)', 'A.736(18)', 'A.910(22)', 'A.1004(25)', 'A.1085(28)'];
   const IMO_URL = 'https://www.imo.org/en/About/Conventions/Pages/COLREG.aspx';
@@ -593,6 +594,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
     $('q').placeholder = L('Rule number or keyword: 19, 18d, anchor', 'Số Rule hoặc từ khóa: 19, 18d, tàu neo'); $('q').setAttribute('aria-label', L('Search', 'Tìm kiếm'));
     $('updBar').textContent = L('New app version. Tap to load', 'Có bản app mới. Chạm để tải');
     $('fxT').textContent = L('Glass effects', 'Hiệu ứng kính');
+    $('ext').textContent = L('Compass error app', 'App sai số la bàn') + ' ↗︎';
     $('thT').textContent = L('Colours', 'Bộ màu'); $('themes').setAttribute('aria-label', L('Colours', 'Bộ màu'));
     const names = [L('Original', 'Gốc'), L('Navy – coral', 'Xanh than – san hô'), L('Wine – butter', 'Rượu vang – vàng bơ'), L('Black – poppy', 'Đen – đỏ anh túc')];
     themes.forEach((e, i) => { e.setAttribute('aria-label', names[i]); e.parentNode.title = names[i]; });
