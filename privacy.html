@@ -45,14 +45,15 @@
 <div class="en"><p><b>Why and where.</b> So the app owner knows who uses the app and how many users there are. The data is not sold or shared. The list is kept in a private Google Sheet that only the app owner can open. Your email, name and settings are also stored on your device so the app works offline. Google handles sign-in and stores the Sheet, and GitHub hosts the website. They have their own policies and may keep access logs, including IP addresses.</p></div>
 
 <h2>Lưu bao lâu</h2>
-<p>Cho tới khi bạn xóa bằng nút bên dưới. Google Sheets có thể còn giữ bản cũ trong lịch sử chỉnh sửa, chỉ chủ app xem được.</p>
-<p class="en"><b>How long.</b> Until you delete it with the button below. Google Sheets may keep older versions in its edit history, visible only to the app owner.</p>
+<p>Cho tới khi bạn yêu cầu xóa. Google Sheets có thể còn giữ bản cũ trong lịch sử chỉnh sửa, chỉ chủ app xem được.</p>
+<p class="en"><b>How long.</b> Until you ask for it to be deleted. Google Sheets may keep older versions in its edit history, visible only to the app owner.</p>
 
 <section id="xoa">
 <h2>Xóa dữ liệu của tôi</h2>
-<p>Đăng nhập đúng tài khoản Google đã dùng với app. Mọi dòng có email đó trong danh sách sẽ bị xóa, cùng dữ liệu của app trên máy này. Muốn dùng lại app thì đăng nhập lại.</p>
-<p class="en"><b>Delete my data.</b> Sign in with the Google account you used in the app. Every row with that email is deleted from the list, together with the app data on this device. To use the app again, sign in again.</p>
-<button id="del">Xóa dữ liệu · Delete my data</button>
+<p>Nhắn chủ app qua GitHub Issues ở mục Liên hệ. Đừng ghi email ở đó, chủ app sẽ trả lời cách gửi riêng, rồi xóa các dòng có email của bạn. Dữ liệu trên máy bạn thì tự xóa trong phần cài đặt trình duyệt, mục dữ liệu trang web.</p>
+<p class="en"><b>Delete my data.</b> Ask the app owner through GitHub Issues, under Contact. Do not write your email there: the owner will reply with a private way to send it, then delete the rows with your email. To remove the data on your device, clear this site's data in your browser settings.</p>
+<!-- Tạm ẩn tới khi chủ app triển khai apps-script.gs mới. Bật lại: bỏ "hidden" và trả lại câu chữ của bản v25 -->
+<button id="del" hidden>Xóa dữ liệu · Delete my data</button>
 <div id="gBtn"></div>
 <div id="msg" role="status"></div>
 </section>
