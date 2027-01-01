@@ -10,7 +10,7 @@ App tra cứu COLREG 72 offline (PWA, HTML/JS thuần), chạy tại https://lak
 
 ## Sửa code
 - Chỉ sửa đúng phần được yêu cầu, ít code nhất, theo cách viết sẵn có. Không thêm thư viện hay tính năng không ai hỏi. Chưa rõ thì hỏi trước.
-- `main` là bản đang chạy: làm trên nhánh riêng, mở pull request, chủ app tự merge.
+- `main` là bản đang chạy: làm trên nhánh riêng, mở pull request, kiểm tra đạt thì tự merge rồi báo chủ app. Kiểm tra không đạt, có thể mất dữ liệu hay cần chủ app chọn thì dừng lại hỏi. Không force push, không viết lại lịch sử.
 - Sửa file trong danh sách `FILES` của `sw.js` thì tăng `VERSION` (`sw.js`) và `APP_VER` (`index.html`) lên cùng một số, nếu không máy người dùng không nhận bản mới.
 - Số phiên bản ở chân trang chỉ đổi khi chủ app yêu cầu.
 
