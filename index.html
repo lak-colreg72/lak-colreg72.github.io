@@ -124,6 +124,7 @@
   .primary{background:var(--pri,var(--accent));color:var(--accent-fg);border-color:var(--pri,var(--accent));font-weight:600}
   #updBar{position:fixed;z-index:6;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);max-width:480px;margin:0 auto;box-shadow:0 6px 20px rgba(0,0,0,.45)}
   footer{text-align:center;font-size:13px;color:var(--fg2);padding:16px 16px 8px;max-width:72ch;margin:0 auto}
+  #apps{max-width:calc(72ch - 32px);width:calc(100% - 32px);margin:20px auto 0;padding-top:16px;border-top:1px solid var(--border);text-align:center} #apps h2{margin:0 0 12px;font-size:14px;font-weight:600;color:var(--fg2)} #apps .chips{justify-content:center}
   footer.sign{padding:8px 16px 32px;letter-spacing:.3px}
   @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
   /* Màn hình đăng nhập lần đầu */
@@ -209,7 +210,7 @@
   body.night #side .chips>[href="#quiz"]{background:var(--fill)!important;color:var(--accent);border-width:2px}
   @media print{
     body,body.night{--bg:#fff;--card:#fff;--muted:#fff;--fill:#fff!important;--glass:#fff!important;--sheen:none!important;--fg:#000;--fg2:#333;--accent:#14532D;--ok:#14532D;--border:#777;--edge:#777!important;--mark:#fff;--mark-fg:#000;background:#fff}
-    body::before,dialog,#top,#updBar,.sw,#themes,.nav,#favBtn,.chips,#sayMsg,#sheetEdit,#prv{display:none!important} main{display:block;padding:0} #side{position:static;max-height:none;overflow:visible} body.open #side{display:none}
+    body::before,dialog,#top,#updBar,.sw,#themes,.nav,#favBtn,.chips,#sayMsg,#sheetEdit,#prv,#apps{display:none!important} main{display:block;padding:0} #side{position:static;max-height:none;overflow:visible} body.open #side{display:none}
     .p,figure{break-inside:avoid} h2,h3{break-after:avoid}
   }
 </style>
@@ -352,7 +353,9 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
   <label><input type="radio" name="theme" value="poppy"><i style="--a:#070201;--b:#B5DFF5;--c:#E1081F"></i></label>
 </fieldset>
 <label class="sw"><input type="checkbox" role="switch" id="fx"><i></i><span id="fxT"></span></label>
-<div class="chips" style="justify-content:center;margin-top:12px"><a id="ext" href="https://khangdang90.github.io/celestial-azimuth/" target="_blank" rel="noopener"></a></div>
+<section id="apps"><h2>More apps by Khang Dang</h2>
+  <div class="chips"><a id="ext" href="https://khangdang90.github.io/celestial-azimuth/" target="_blank" rel="noopener"></a><a id="navi" href="https://khangdang90.github.io/navidict/" target="_blank" rel="noopener"></a></div>
+</section>
 <footer class="sign"><a id="prv" href="privacy.html" style="display:inline-block;padding:10px"></a><br>© 2026 Khang Dang &middot; v1.21<br><button id="sheetEdit" style="margin-top:12px;font-size:14px" hidden>Đổi link danh sách người dùng</button></footer>
 <button id="updBar" class="primary" hidden></button>
 <dialog id="dlg" aria-labelledby="dlgT"></dialog>
@@ -607,6 +610,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
     $('fxT').textContent = L('Glass effects', 'Hiệu ứng kính');
     $('prv').textContent = L('Privacy and data deletion', 'Quyền riêng tư và xóa dữ liệu');
     $('ext').textContent = L('Compass error app', 'App sai số la bàn') + ' ↗︎';
+    $('navi').textContent = L('NaviDict dictionary', 'Từ điển NaviDict') + ' ↗︎';
     $('thT').textContent = L('Colours', 'Bộ màu'); $('themes').setAttribute('aria-label', L('Colours', 'Bộ màu'));
     const names = [L('Original', 'Gốc'), L('Navy – coral', 'Xanh than – san hô'), L('Wine – butter', 'Rượu vang – vàng bơ'), L('Black – poppy', 'Đen – đỏ anh túc')];
     themes.forEach((e, i) => { e.setAttribute('aria-label', names[i]); e.parentNode.title = names[i]; });
