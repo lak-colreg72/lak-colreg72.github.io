@@ -1,7 +1,7 @@
 // Service worker: lưu toàn bộ app vào máy để chạy offline.
 // Khi sửa bất kỳ file nào, tăng VERSION và tăng APP_VER trong index.html cho giống.
-const VERSION = 'colreg-v24';
-const FILES = ['./', './index.html', './rules.js', './figures.js', './quiz.js', './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png'];
+const VERSION = 'colreg-v25';
+const FILES = ['./', './index.html', './rules.js', './figures.js', './quiz.js', './privacy.html', './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));

@@ -50,4 +50,6 @@ assert(Math.abs(track[track.length - 1][0] - track[Math.round((tss.ask + 1) / .0
 // Phiên bản ở sw.js và index.html phải trùng nhau
 const v = (f, re) => fs.readFileSync(__dirname + '/' + f, 'utf8').match(re)[1];
 assert.strictEqual(v('sw.js', /VERSION = '([^']+)'/), v('index.html', /APP_VER = '([^']+)'/));
+// Trang xóa dữ liệu phải dùng đúng máy chủ và mã đăng nhập của app
+for (const k of [/GOOGLE_CLIENT_ID = '([^']+)'/, /LOG_URL = '([^']+)'/]) assert.strictEqual(v('privacy.html', k), v('index.html', k));
 console.log('OK:', RULES.length, 'mục,', RULES.reduce((n, r) => n + r.p.length, 0), 'khoản,', FIGS.length, 'hình,', QUIZ.length, 'tình huống');

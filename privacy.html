@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#020617">
+<title>Quyền riêng tư – COLREG 72</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root{color-scheme:dark;--bg:#020617;--card:#0E1223;--border:#334155;--fg:#F8FAFC;--fg2:#A3B1C6;--accent:#22C55E;--err:#F87171}
+  @media screen{body.night{--bg:#000;--card:#0a0000;--border:#4a0d0d;--fg:#ff4d4d;--fg2:#dd4646;--accent:#ff3030;--err:#ff6a3d}}
+  *{box-sizing:border-box} [hidden]{display:none!important}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 32px)}
+  main{max-width:72ch;margin:0 auto} h1{font-size:24px;line-height:1.3;margin:16px 0 4px} h2{font-size:18px;margin:28px 0 4px} p,ul{margin:8px 0} ul{padding-left:22px} .en{color:var(--fg2);font-size:15px}
+  a{color:var(--accent)} :focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+  .back,button{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:22px;border:1px solid var(--border);background:var(--card);color:var(--fg);font:inherit;text-decoration:none;cursor:pointer}
+  #xoa{scroll-margin-top:16px;margin-top:28px;padding:4px 16px 16px;border:1px solid var(--border);border-radius:18px;background:var(--card)} #xoa h2{margin-top:12px} #xoa button{border-color:var(--err);color:var(--err);font-weight:600}
+  #gBtn{color-scheme:light;margin-top:12px} #msg{margin-top:12px;font-weight:600;white-space:pre-line} #msg.err{color:var(--err)}
+  @media print{:root{--bg:#fff;--card:#fff;--fg:#000;--fg2:#333;--accent:#14532D} .back,#xoa button{display:none}}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">← COLREG 72</a>
+<h1>Quyền riêng tư</h1>
+<p class="en">Privacy policy · Cập nhật / Updated: 01/01/2027</p>
+<p>App COLREG 72 do Khang Dang làm và quản lý.</p>
+<p class="en">The COLREG 72 app is made and run by Khang Dang.</p>
+
+<h2>App ghi lại gì</h2>
+<ul>
+  <li>Mỗi lần bạn đăng nhập Google: thời gian, email, tên, ngôn ngữ đang chọn và loại thiết bị, trình duyệt.</li>
+  <li>Tổng số lượt mở app. Chỉ là con số, không kèm email hay tên.</li>
+</ul>
+<p>App không lấy mật khẩu, vị trí, danh bạ hay ảnh, và không có quảng cáo.</p>
+<div class="en"><p><b>What is recorded.</b> At each Google sign-in: time, email, name, chosen language, device and browser type. Also the total number of app opens, as a number only, without email or name. The app does not take your password, location, contacts or photos, and has no advertising.</p></div>
+
+<h2>Dùng để làm gì, lưu ở đâu</h2>
+<ul>
+  <li>Để chủ app biết ai đang dùng và có bao nhiêu người dùng. Dữ liệu không bán và không chia sẻ cho người khác.</li>
+  <li>Danh sách nằm trong một Google Sheet riêng tư, chỉ chủ app mở được.</li>
+  <li>Email, tên và các lựa chọn của bạn (ngôn ngữ, màu, Rule đã lưu) cũng được lưu trên máy bạn để app chạy khi mất mạng.</li>
+  <li>Google xử lý việc đăng nhập và lưu Sheet. GitHub chứa trang web của app. Hai bên này có chính sách riêng và có thể ghi nhật ký truy cập, gồm địa chỉ IP.</li>
+</ul>
+<div class="en"><p><b>Why and where.</b> So the app owner knows who uses the app and how many users there are. The data is not sold or shared. The list is kept in a private Google Sheet that only the app owner can open. Your email, name and settings are also stored on your device so the app works offline. Google handles sign-in and stores the Sheet, and GitHub hosts the website. They have their own policies and may keep access logs, including IP addresses.</p></div>
+
+<h2>Lưu bao lâu</h2>
+<p>Cho tới khi bạn xóa bằng nút bên dưới. Google Sheets có thể còn giữ bản cũ trong lịch sử chỉnh sửa, chỉ chủ app xem được.</p>
+<p class="en"><b>How long.</b> Until you delete it with the button below. Google Sheets may keep older versions in its edit history, visible only to the app owner.</p>
+
+<section id="xoa">
+<h2>Xóa dữ liệu của tôi</h2>
+<p>Đăng nhập đúng tài khoản Google đã dùng với app. Mọi dòng có email đó trong danh sách sẽ bị xóa, cùng dữ liệu của app trên máy này. Muốn dùng lại app thì đăng nhập lại.</p>
+<p class="en"><b>Delete my data.</b> Sign in with the Google account you used in the app. Every row with that email is deleted from the list, together with the app data on this device. To use the app again, sign in again.</p>
+<button id="del">Xóa dữ liệu · Delete my data</button>
+<div id="gBtn"></div>
+<div id="msg" role="status"></div>
+</section>
+
+<h2>Liên hệ</h2>
+<p>Gửi câu hỏi tại <a href="https://github.com/lak-colreg72/lak-colreg72.github.io/issues" target="_blank" rel="noopener">GitHub Issues</a>. Trang này công khai, đừng ghi email hay thông tin cá nhân vào đó.</p>
+<p class="en"><b>Contact.</b> Ask at GitHub Issues. That page is public, so do not write your email or personal details there.</p>
+</main>
+<script>
+// Hai dòng này phải giống index.html (test.js kiểm tra)
+const GOOGLE_CLIENT_ID = '496068483901-6vqjrtcr1usct0q08d4fh3fkqdhsgqut.apps.googleusercontent.com';
+const LOG_URL = 'https://script.google.com/macros/s/AKfycbyLE6MqldMZpFTeN_HGDQeZ85QgCM8fVaSTbbbU16GN_oQqx13gqKZmdu3dhBVSt-M/exec';
+const $ = id => document.getElementById(id), msg = (s, err) => { $('msg').textContent = s; $('msg').className = err ? 'err' : ''; };
+const FAIL = 'Chưa xóa được. Kiểm tra mạng rồi thử lại.\nNot deleted. Check the connection and try again.';
+try { document.body.classList.toggle('night', !!+localStorage.getItem('colreg.night')); } catch (e) {}
+$('del').onclick = () => {
+  if (!navigator.onLine) return msg('Cần có mạng để xóa.\nAn internet connection is needed.', true);
+  msg('Chọn tài khoản Google cần xóa.\nChoose the Google account to delete.'); $('del').hidden = true;
+  const s = document.createElement('script');
+  s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+  s.onload = () => { google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: remove }); google.accounts.id.renderButton($('gBtn'), { theme: 'filled_black', size: 'large', shape: 'pill', text: 'continue_with' }); };
+  s.onerror = () => { $('del').hidden = false; msg(FAIL, true); };
+  document.head.appendChild(s);
+};
+// Gửi token trong "del", không dùng "credential": máy chủ bản cũ sẽ từ chối chứ không ghi thêm một dòng đăng nhập
+async function remove(resp) {
+  try {
+    const p = resp.credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    const email = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(p), c => c.charCodeAt(0)))).email.toLowerCase();
+    if (!confirm(`Xóa dữ liệu của ${email}?\nDelete the data of ${email}?`)) return;
+    msg('Đang xóa…\nDeleting…');
+    const r = await (await fetch(LOG_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ del: resp.credential }) })).text();
+    if (r !== 'deleted') throw 0;
+    let auth; try { auth = JSON.parse(localStorage.getItem('colreg.auth')); } catch (e) {}
+    if (auth && auth.email === email) Object.keys(localStorage).filter(k => k.startsWith('colreg.')).forEach(k => localStorage.removeItem(k));
+    $('gBtn').hidden = true;
+    msg(`Đã xóa dữ liệu của ${email}.\nThe data of ${email} has been deleted.`);
+  } catch (e) { msg(FAIL, true); }
+}
+</script>
+</body>
+</html>
