@@ -45,7 +45,9 @@
     --own:#ff4040; --oth:#b03030; --lR:#ff5050; --lG:#ff5050; --lW:#ff5050; --lY:#ff5050; --blue:#5c0f0f; --orange:#a02a2a;
     --day:#1d0303; --shape:#ff4d4d; --hullday:#4a1212;
     --glass:#000; --sheen:none; --fill:#160000; --edge:#4a0d0d; --shine:none; --lift:none; --blur:none; /* đêm: không kính, không ánh sáng thừa */
-  } } /* in ra giấy thì hình giữ đủ màu đèn */
+  } html:has(body.night){scrollbar-color:#4a0d0d #000} /* thanh cuộn cũng đỏ tối */
+  body.night path[fill-opacity="0.45"]{fill-opacity:.2} /* cung đèn mạn Rule 21: nhạt bớt để đọc được chữ */
+  } /* in ra giấy thì hình giữ đủ màu đèn */
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--top,150px)} /* --top = chiều cao thanh trên, đo bằng JS */
   body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--sans);
@@ -56,6 +58,8 @@
   :focus-visible{outline:2px solid var(--ring);outline-offset:2px}
   a{color:var(--accent)}
   [hidden]{display:none!important}
+  #skip{position:fixed;z-index:7;left:12px;top:12px;background:var(--card)} #skip:not(:focus),#live{position:absolute;width:1px;height:1px;min-height:0;margin:0;padding:0;border:0;overflow:hidden;clip-path:inset(50%)}
+  #view h2:focus,#side:focus{outline:none} /* chỉ nhận con trỏ sau khi chuyển trang, không phải nút bấm */
   svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;flex:none;vertical-align:middle}
   #top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--border);padding:calc(env(safe-area-inset-top) + 10px) 16px 10px}
   #top > div{max-width:1200px;margin:0 auto}
@@ -203,6 +207,9 @@
   #themes i{width:32px;height:32px;border-radius:50%;border:2px solid var(--line,#64748B);background:linear-gradient(135deg,var(--a) 45%,var(--b) 45% 65%,var(--c) 65%)}
   #themes :checked + i{outline:2px solid var(--fg);outline-offset:2px} #themes :focus-visible + i{outline:3px solid var(--accent);outline-offset:3px}
 
+  /* Chế độ tương phản cao của Windows: giữ màu thật cho công tắc và ô màu */
+  @media (forced-colors:active){.sw i,#themes i{forced-color-adjust:none} #themes :checked + i{outline-color:CanvasText} .sw :focus-visible + i,#themes :focus-visible + i{outline-color:Highlight}}
+
   /* In ra giấy: nền trắng chữ đen, chỉ giữ nội dung luật và hình */
   /* Nút Luyện tình huống nổi hẳn: một hàng riêng, nền xanh; ban đêm chỉ viền để không chói mắt */
   #side .chips>[href="#quiz"]{flex:1 0 100%;justify-content:center;gap:10px;min-height:54px;border-radius:27px;font-size:18px;font-weight:700;background:var(--pri,var(--accent))!important;color:var(--accent-fg);border-color:var(--pri,var(--accent))!important}
@@ -210,7 +217,7 @@
   body.night #side .chips>[href="#quiz"]{background:var(--fill)!important;color:var(--accent);border-width:2px}
   @media print{
     body,body.night{--bg:#fff;--card:#fff;--muted:#fff;--fill:#fff!important;--glass:#fff!important;--sheen:none!important;--fg:#000;--fg2:#333;--accent:#14532D;--ok:#14532D;--border:#777;--edge:#777!important;--mark:#fff;--mark-fg:#000;background:#fff}
-    body::before,dialog,#top,#updBar,.sw,#themes,.nav,#favBtn,.chips,#sayMsg,#sheetEdit,#prv,#apps{display:none!important} main{display:block;padding:0} #side{position:static;max-height:none;overflow:visible} body.open #side{display:none}
+    body::before,dialog,#skip,#live,#top,#updBar,.sw,#themes,.nav,#favBtn,.chips,#sayMsg,#sheetEdit,#prv,#apps{display:none!important} main{display:block;padding:0} #side{position:static;max-height:none;overflow:visible} body.open #side{display:none}
     .p,figure{break-inside:avoid} h2,h3{break-after:avoid}
   }
 </style>
@@ -327,6 +334,8 @@ if (!gateAuth()) gateOpen();
 addEventListener('online', () => { if (document.body.classList.contains('locked') && !window.google) gateLoad(); });
 </script>
 
+<button id="skip"></button>
+<p id="live" role="status"></p>
 <div id="top"><div>
   <div class="bar">
     <i class="logo" aria-hidden="true"><svg viewBox="0 0 58 48"><path d="M7 5v37h30V5"/><circle cx="22.5" cy="28" r="6.5"/><path d="M29 21.5v13M37 25l12-20M40.5 19.5 53 42"/></svg></i>
@@ -342,7 +351,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
 </div></div>
 
 <main>
-  <nav id="side"></nav>
+  <nav id="side" tabindex="-1"></nav>
   <article id="view"></article>
 </main>
 <footer id="foot"></footer>
@@ -365,7 +374,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
 <script src="quiz.js"></script>
 <script>
 (() => {
-  const APP_VER = 'colreg-v26'; // luôn tăng cùng VERSION trong sw.js
+  const APP_VER = 'colreg-v27'; // luôn tăng cùng VERSION trong sw.js
   // Các nghị quyết sửa đổi đã nằm trong nội dung app. Cập nhật nội dung theo nghị quyết mới thì thêm số vào đây.
   const KNOWN = ['A.464(XII)', 'A.626(15)', 'A.678(16)', 'A.736(18)', 'A.910(22)', 'A.1004(25)', 'A.1085(28)'];
   const IMO_URL = 'https://www.imo.org/en/About/Conventions/Pages/COLREG.aspx';
@@ -443,7 +452,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
   const both = p => (lang !== 'vi' ? `<p lang="en">${p[0]}</p>` : '') + (lang !== 'en' ? `<p class="vi" lang="vi">${p[1]}</p>` : '');
   const title = r => lang === 'en' ? r.t[0] : r.t[1];
   const fig = f => `<figure>${f.draw(L).join('')}<figcaption><b>${L(...f.t)}</b><span>${L(...f.c)}</span></figcaption></figure>`;
-  const item = (r, cur) => `<a href="#${r.id}" ${cur === r.id ? 'aria-current="page"' : ''}><b>${short(r.id)}</b><span>${lang === 'both' ? `${r.t[0]}<small lang="vi">${r.t[1]}</small>` : title(r)}</span></a>`;
+  const item = (r, cur) => `<a href="#${r.id}" ${cur === r.id ? 'aria-current="page"' : ''}><b>${short(r.id)}</b><span${lang === 'both' ? ' lang="en"' : ''}>${lang === 'both' ? `${r.t[0]}<small lang="vi">${r.t[1]}</small>` : title(r)}</span></a>`;
   const QUICK = [['quiz', 'Practice situations', 'Luyện tình huống'], ['14', 'Head-on', 'Đối hướng'], ['15', 'Crossing', 'Cắt hướng'], ['13', 'Overtaking', 'Vượt'], ['18', 'Who gives way', 'Ai nhường ai'], ['19', 'Restricted visibility', 'Tầm nhìn hạn chế'], ['9', 'Narrow channel', 'Luồng hẹp'], ['10', 'TSS', 'Phân luồng TSS'], ['6', 'Safe speed', 'Tốc độ an toàn'],
     ['figs', 'Lights and shapes', 'Đèn và dấu hiệu'], ['34', 'Whistle signals', 'Tín hiệu còi'], ['35', 'Fog signals', 'Âm hiệu sương mù'], ['A4', 'Distress', 'Cấp cứu']];
 
@@ -456,10 +465,10 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
   function drawRule(id, key) {
     const r = byId[id], i = RULES.indexOf(r), fs = FIGS.filter(f => f.rules.includes(id)), on = favs().includes(id);
     const nav = (x, w) => x ? `<a href="#${x.id}"><small>${w}</small>${name(x.id)} · ${title(x)}</a>` : '<span style="flex:1"></span>';
-    $('view').innerHTML = `<div class="head"><div><h2>${name(id)}. ${hl(lang === 'both' ? r.t[0] : title(r))}</h2>${lang === 'both' ? `<p lang="vi">${hl(r.t[1])}</p>` : ''}</div>
+    $('view').innerHTML = `<div class="head"><div><h2${lang === 'both' ? ' lang="en"' : ''}>${name(id)}. ${hl(lang === 'both' ? r.t[0] : title(r))}</h2>${lang === 'both' ? `<p lang="vi">${hl(r.t[1])}</p>` : ''}</div>
       <button id="favBtn" aria-pressed="${on}" aria-label="${L('Bookmark', 'Đánh dấu')}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="in" d="M6 3h12v18l-6-4-6 4z"/><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
       <div class="chips" style="margin:12px 0 4px">${fs.length ? `<a href="#${id}/figs">${L('Figures', 'Hình minh họa')} (${fs.length})</a>` : ''}${window.speechSynthesis ? '<button id="sayBtn"></button>' : ''}</div><p class="note" id="sayMsg" role="status" hidden></p>
-      <div class="${lang}">${r.p.map(p => p[0] === 'h' ? `<h3 data-k="${p.key}">${p[1]}. ${lang === 'both' ? `${hl(p[2])}<small lang="vi">${hl(p[3])}</small>` : hl(L(p[2], p[3]))}</h3>` :
+      <div class="${lang}">${r.p.map(p => p[0] === 'h' ? `<h3 data-k="${p.key}"${lang === 'both' ? ' lang="en"' : ''}>${p[1]}. ${lang === 'both' ? `${hl(p[2])}<small lang="vi">${hl(p[3])}</small>` : hl(L(p[2], p[3]))}</h3>` :
         `<div class="p l${p[0]}" data-k="${p.key}"><i>${p[0] === 1 || p[0] === 2 ? `(${p[1]})` : p[0] === 3 ? '–' : ''}</i><div>${p[0] === 4 ? (lang !== 'vi' ? `<div lang="en">${p[2]}</div>` : '') + (lang !== 'en' ? `<div class="vi" lang="vi">${p[3]}</div>` : '') : p[2] ? both([hl(p[2]), hl(p[3])]) : ''}</div></div>`).join('')}</div>
       ${r.n ? `<div class="note">${L(...r.n)}</div>` : ''}
       ${fs.length ? `<h3 id="figsAt">${L('Figures', 'Hình minh họa')}</h3><div class="figs">${fs.map(fig).join('')}</div>` : ''}
@@ -539,7 +548,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
     $('qPlay').onclick = () => play(mine, 0);
     if ($('qRight')) $('qRight').onclick = () => play(q.ok, q.ask);
     $('view').querySelectorAll('.opt').forEach((b, i) => { b.onclick = () => { picked[n] = i; drawQuiz(n); $('view').querySelector('.qw').focus({ preventScroll: true }); }; }); // giữ con trỏ bàn phím ở lời giải
-    if ($('qAgain')) $('qAgain').onclick = () => { picked = []; if (n === 1) drawQuiz(1); else location.hash = 'quiz/1'; };
+    if ($('qAgain')) $('qAgain').onclick = () => { picked = []; if (n === 1) { drawQuiz(1); toView(true); } else location.hash = 'quiz/1'; };
     play(mine, done ? q.ask : 0, calm.matches);
     showBar(); scrollTo({ top: 0, behavior: 'instant' });
   }
@@ -549,9 +558,11 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
     terms = s.ts; drawSide();
     const clip = t => { const i = Math.min(...terms.flatMap(k => at(t, k, true)), t.length); const a = Math.max(0, i - 70); return (a ? '…' : '') + t.slice(a, a + 230) + (t.length > a + 230 ? '…' : ''); };
     const row = x => { // hiện bản ngôn ngữ có chứa từ khóa
-      const ens = terms.some(k => has(x.p[2], k)), t = lang === 'en' || (ens && !terms.some(k => has(x.p[3], k))) ? x.p[2] : x.p[3];
-      return `<a href="#${x.r.id}/${x.p.key}"><b>${x.p.ref}</b> · ${title(x.r)}<p>${hl(clip(t)).replace(/<\/?a[^>]*>/g, '')}</p></a>`;
+      const ens = terms.some(k => has(x.p[2], k)), en = lang === 'en' || (ens && !terms.some(k => has(x.p[3], k))), t = en ? x.p[2] : x.p[3];
+      return `<a href="#${x.r.id}/${x.p.key}"><b>${x.p.ref}</b> · ${title(x.r)}<p lang="${en ? 'en' : 'vi'}">${hl(clip(t)).replace(/<\/?a[^>]*>/g, '')}</p></a>`;
     };
+    const n = s.titles.length + s.hits.length;
+    $('live').textContent = n ? `${n} ${L('results', 'kết quả')}` : L('Nothing found', 'Không tìm thấy');
     $('view').innerHTML = `<h2>${L('Results', 'Kết quả')}: ${esc(q)}</h2>` + (s.titles.length ? `<div class="list" style="margin-top:10px">${s.titles.map(r => item(r)).join('')}</div>` : '') +
       (s.hits.length ? `<div class="sec">${s.hits.length} ${L('paragraphs', 'khoản')}</div><div class="res">${s.hits.slice(0, 60).map(row).join('')}</div>` + (s.hits.length > 60 ? `<p class="note">${L('Showing the first 60. Add a word to narrow down.', 'Đang hiện 60 khoản đầu. Gõ thêm từ để thu hẹp.')}</p>` : '')
         : s.titles.length ? '' : `<p>${L('Nothing found. Try a rule number (19, 18d) or another word.', 'Không tìm thấy. Thử số Rule (19, 18d) hoặc từ khác.')}</p>`);
@@ -569,8 +580,15 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
   }, { passive: true });
   $('top').addEventListener('focusin', showBar);
   const hash = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; } };
+  // Đưa con trỏ bàn phím tới nội dung vừa mở; điện thoại ở màn hình chính chỉ có mục lục
+  function toView(stay) { const h = $('view').querySelector('h2'), el = h.offsetParent ? h : $('side'); h.tabIndex = -1; el.focus({ preventScroll: stay }); }
   function route() {
-    stopSay(); anim++; showBar();
+    draw();
+    const on = document.body.classList.contains('open');
+    document.title = (on ? $('view').querySelector('h2').textContent + ' – ' : '') + 'COLREG 72';
+  }
+  function draw() {
+    stopSay(); anim++; showBar(); $('live').textContent = '';
     const h = hash(), q = h.startsWith('q=') ? h.slice(2) : '', [id, ...k] = h.split('/');
     document.body.classList.toggle('open', !!(q || id));
     if (q) return drawResults(q);
@@ -585,7 +603,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
   addEventListener('hashchange', () => {
     const h = hash(), q = h.startsWith('q=') ? h.slice(2) : '';
     if (!h) terms = [];
-    $('q').value = q; route();
+    $('q').value = q; route(); toView(true);
     if (q && seen[q]) scrollTo({ top: seen[q], behavior: 'instant' });
   });
   $('view').addEventListener('click', e => { if (e.target.closest('.res a, .list a')) seen[hash().slice(2)] = scrollY; });
@@ -597,13 +615,16 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
   }, 120); });
   $('q').addEventListener('keydown', e => { if (e.key === 'Enter') $('q').blur(); });
   // bấm lại đúng link đang mở (hash không đổi) vẫn phải cuộn tới chỗ đó
-  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href').slice(1) === hash()) { e.preventDefault(); route(); } });
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href').slice(1) === hash()) { e.preventDefault(); route(); toView(true); } });
+
+  $('skip').onclick = () => toView();
 
   function applyLang() {
     document.documentElement.lang = lang === 'en' ? 'en' : 'vi';
     $('langBtn').textContent = { vi: 'VI', en: 'EN', both: 'EN+VI' }[lang];
+    $('skip').textContent = L('Skip to content', 'Tới nội dung');
     $('homeBtn').setAttribute('aria-label', L('Home', 'Về màn hình chính'));
-    $('langBtn').setAttribute('aria-label', L('Language', 'Ngôn ngữ')); $('nightBtn').setAttribute('aria-label', L('Night mode', 'Chế độ đêm')); $('updBtn').setAttribute('aria-label', L('Check for updates', 'Kiểm tra cập nhật'));
+    $('langBtn').setAttribute('aria-label', L('Language', 'Ngôn ngữ') + ': ' + $('langBtn').textContent); $('nightBtn').setAttribute('aria-label', L('Night mode', 'Chế độ đêm')); $('updBtn').setAttribute('aria-label', 'Update: ' + L('Check for updates', 'Kiểm tra cập nhật'));
     $('sub').textContent = L('Collision Regulations', 'Quy tắc phòng ngừa đâm va');
     $('q').placeholder = L('Rule number or keyword: 19, 18d, anchor', 'Số Rule hoặc từ khóa: 19, 18d, tàu neo'); $('q').setAttribute('aria-label', L('Search', 'Tìm kiếm'));
     $('updBar').textContent = L('New app version. Tap to load', 'Có bản app mới. Chạm để tải');
@@ -644,15 +665,15 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
   }
   $('updBtn').onclick = async () => {
     const d = $('dlg'), needKey = !$('userCount').hidden && !store.get('key') && navigator.onLine; // chỉ chủ app, trên máy chưa có khóa. Offline mà mở màn hình đăng nhập thì app bị khóa
-    const show = h => { d.innerHTML = `<h2 id="dlgT">${L('COLREG updates', 'Cập nhật COLREG')}</h2>${h}<div class="row">${needKey ? `<button id="dlgK">${L('Sign in again to see the user count', 'Đăng nhập lại để hiện số người dùng')}</button>` : ''}<button id="dlgX">${L('Close', 'Đóng')}</button></div>`; $('dlgX').onclick = () => d.close(); if (needKey) $('dlgK').onclick = () => { d.close(); gateOpen(); }; };
-    show(`<p role="status">${L('Checking…', 'Đang kiểm tra…')}</p>`); d.showModal();
+    const show = h => { d.innerHTML = `<h2 id="dlgT">${L('COLREG updates', 'Cập nhật COLREG')}</h2>${h}<div class="row">${needKey ? `<button id="dlgK">${L('Sign in again to see the user count', 'Đăng nhập lại để hiện số người dùng')}</button>` : ''}<button id="dlgX" aria-describedby="dlgS">${L('Close', 'Đóng')}</button></div>`; $('dlgX').onclick = () => d.close(); $('dlgX').focus(); if (needKey) $('dlgK').onclick = () => { d.close(); gateOpen(); }; };
+    show(`<p id="dlgS" role="status">${L('Checking…', 'Đang kiểm tra…')}</p>`); d.showModal();
     const [c] = await Promise.all([checkLaw(), checkApp()]);
     const when = c.st ? `<p>${L(`IMO list dated ${dmy(c.st.listDate)}, last checked ${dmy(c.st.checkedAt)}.`, `Danh mục của IMO đề ngày ${dmy(c.st.listDate)}, kiểm tra lần cuối ${dmy(c.st.checkedAt)}.`)}</p>` : '';
     const last = KNOWN[KNOWN.length - 1];
     show({
-      ok: `<div class="st ok" role="status">${L('No new amendment.', 'Chưa có sửa đổi mới.')}</div><p>${L(`Latest amendment: ${last}, already in this app.`, `Sửa đổi mới nhất vẫn là ${last}, đã có trong app.`)}</p>${when}`,
-      new: `<div class="st new" role="status">${L('New amendment found.', 'COLREG có sửa đổi mới.')}</div>${c.fresh.map(a => `<p><b>${esc(a.res)}</b> (${esc(a.year)}), ${L('in force', 'hiệu lực')} ${esc(a.inForce)}</p>`).join('')}<p>${L('The text in this app does not include it yet. Read the resolution before relying on the app.', 'Nội dung trong app chưa gồm sửa đổi này. Hãy đọc nghị quyết trước khi dựa vào app.')}</p>${when}`,
-      bad: `<div class="st bad" role="status">${L('Could not check.', 'Chưa kiểm tra được.')}</div><p>${c.live ? L('The last IMO check is more than 30 days old, so newer changes may be missing.', 'Lần kiểm tra IMO gần nhất đã quá 30 ngày nên có thể sót thay đổi mới.') : L('An internet connection is needed. Lookup still works offline.', 'Cần có mạng để kiểm tra. Phần tra cứu vẫn dùng được khi offline.')}</p>${when}`
+      ok: `<div id="dlgS" class="st ok" role="status">${L('No new amendment.', 'Chưa có sửa đổi mới.')}</div><p>${L(`Latest amendment: ${last}, already in this app.`, `Sửa đổi mới nhất vẫn là ${last}, đã có trong app.`)}</p>${when}`,
+      new: `<div id="dlgS" class="st new" role="status">${L('New amendment found.', 'COLREG có sửa đổi mới.')}</div>${c.fresh.map(a => `<p><b>${esc(a.res)}</b> (${esc(a.year)}), ${L('in force', 'hiệu lực')} ${esc(a.inForce)}</p>`).join('')}<p>${L('The text in this app does not include it yet. Read the resolution before relying on the app.', 'Nội dung trong app chưa gồm sửa đổi này. Hãy đọc nghị quyết trước khi dựa vào app.')}</p>${when}`,
+      bad: `<div id="dlgS" class="st bad" role="status">${L('Could not check.', 'Chưa kiểm tra được.')}</div><p>${c.live ? L('The last IMO check is more than 30 days old, so newer changes may be missing.', 'Lần kiểm tra IMO gần nhất đã quá 30 ngày nên có thể sót thay đổi mới.') : L('An internet connection is needed. Lookup still works offline.', 'Cần có mạng để kiểm tra. Phần tra cứu vẫn dùng được khi offline.')}</p>${when}`
     }[c.state] + `<p><a href="${IMO_URL}" target="_blank" rel="noopener">${L('Open the IMO page', 'Mở trang của IMO')}</a></p>`);
   };
 
