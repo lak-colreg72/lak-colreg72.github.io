@@ -209,7 +209,7 @@
   body.night #side .chips>[href="#quiz"]{background:var(--fill)!important;color:var(--accent);border-width:2px}
   @media print{
     body,body.night{--bg:#fff;--card:#fff;--muted:#fff;--fill:#fff!important;--glass:#fff!important;--sheen:none!important;--fg:#000;--fg2:#333;--accent:#14532D;--ok:#14532D;--border:#777;--edge:#777!important;--mark:#fff;--mark-fg:#000;background:#fff}
-    body::before,dialog,#top,#updBar,.sw,#themes,.nav,#favBtn,.chips,#sayMsg{display:none!important} main{display:block;padding:0} #side{position:static;max-height:none;overflow:visible} body.open #side{display:none}
+    body::before,dialog,#top,#updBar,.sw,#themes,.nav,#favBtn,.chips,#sayMsg,#sheetEdit{display:none!important} main{display:block;padding:0} #side{position:static;max-height:none;overflow:visible} body.open #side{display:none}
     .p,figure{break-inside:avoid} h2,h3{break-after:avoid}
   }
 </style>
@@ -277,6 +277,16 @@ function sendOpens() {
   return sending;
 }
 // Số người đã đăng nhập và số lượt truy cập, chỉ hiện cho chủ app. Offline thì hiện số lấy được lần trước.
+// Link danh sách người dùng: chủ app dán một lần, chỉ lưu trên máy này, KHÔNG ghi vào mã nguồn (kho công khai). Cùng cách với app sai số la bàn.
+const sheetLink = s => { try { const u = new URL(s); return u.protocol === 'https:' && u.hostname === 'docs.google.com' && u.pathname.startsWith('/spreadsheets/') ? u.href : ''; } catch (e) { return ''; } };
+function askSheet() {
+  const s = prompt('Dán link Google Sheet danh sách người dùng. Link chỉ lưu trên máy này.', sheetLink(store.get('sheet')));
+  if (!s || !s.trim()) return;
+  const u = sheetLink(s.trim());
+  if (!u) return alert('Link không đúng. Cần link Google Sheet, bắt đầu bằng https://docs.google.com');
+  store.set('sheet', u); showUserCount();
+  alert('Đã lưu. Bấm vào số người dùng để mở danh sách.');
+}
 async function showUserCount() {
   countOpen();
   const sent = sendOpens();
@@ -284,7 +294,7 @@ async function showUserCount() {
     const a = gateAuth();
     if (!LOG_URL || !a || await sha256(a.email) !== OWNER) return;
     const el = document.getElementById('userCount');
-    const put = (n, v) => { el.querySelector('b').textContent = n; el.querySelector('span').hidden = !v; el.querySelector('span b').textContent = v >= 1e4 ? Math.floor(v / 1e3) + 'k' : v; document.body.classList.add('own'); el.title = 'Số người đã đăng nhập' + (v ? ` và số lượt truy cập (${v})` : ''); el.hidden = false; };
+    const put = (n, v) => { el.querySelector('b').textContent = n; el.querySelector('span').hidden = !v; el.querySelector('span b').textContent = v >= 1e4 ? Math.floor(v / 1e3) + 'k' : v; document.body.classList.add('own'); el.title = 'Số người đã đăng nhập' + (v ? ` và số lượt truy cập (${v})` : '') + ' – bấm để mở danh sách'; const u = sheetLink(store.get('sheet')), ed = document.getElementById('sheetEdit'); el.href = u || '#'; el.onclick = u ? null : e => { e.preventDefault(); askSheet(); }; ed.hidden = !u; ed.onclick = askSheet; el.hidden = false; };
     put(store.get('userCount') || '?', store.get('visits'));
     if (!navigator.onLine || !store.get('key')) return;
     await sent; // gửi lượt này xong mới hỏi số, để số đã gồm lượt này
@@ -321,7 +331,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
     <a id="homeBtn" href="#"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></svg></a>
     <div class="ttl"><h1><a href="#">COLREG 72<small id="sub"></small></a></h1>
     <!-- Bấm vào mở Google Sheet. Sheet để riêng tư nên người khác có link cũng không xem được -->
-    <div id="userCount" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg><b></b><span hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b></b></span></div></div>
+    <a id="userCount" target="_blank" rel="noopener" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg><b></b><span hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b></b></span></a></div>
     <button id="langBtn"></button>
     <button id="nightBtn" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     <button id="updBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4L3 10M4 13a8 8 0 0 0 14.3 4L21 14M3 4v6h6M21 20v-6h-6"/></svg> <span>Update</span></button>
@@ -342,7 +352,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
 </fieldset>
 <label class="sw"><input type="checkbox" role="switch" id="fx"><i></i><span id="fxT"></span></label>
 <div class="chips" style="justify-content:center;margin-top:12px"><a id="ext" href="https://khangdang90.github.io/celestial-azimuth/" target="_blank" rel="noopener"></a></div>
-<footer class="sign">© 2026 Khang Dang &middot; v1.21</footer>
+<footer class="sign">© 2026 Khang Dang &middot; v1.21<br><button id="sheetEdit" style="margin-top:12px;font-size:14px" hidden>Đổi link danh sách người dùng</button></footer>
 <button id="updBar" class="primary" hidden></button>
 <dialog id="dlg" aria-labelledby="dlgT"></dialog>
 
@@ -351,7 +361,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
 <script src="quiz.js"></script>
 <script>
 (() => {
-  const APP_VER = 'colreg-v23'; // luôn tăng cùng VERSION trong sw.js
+  const APP_VER = 'colreg-v24'; // luôn tăng cùng VERSION trong sw.js
   // Các nghị quyết sửa đổi đã nằm trong nội dung app. Cập nhật nội dung theo nghị quyết mới thì thêm số vào đây.
   const KNOWN = ['A.464(XII)', 'A.626(15)', 'A.678(16)', 'A.736(18)', 'A.910(22)', 'A.1004(25)', 'A.1085(28)'];
   const IMO_URL = 'https://www.imo.org/en/About/Conventions/Pages/COLREG.aspx';
