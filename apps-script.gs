@@ -16,11 +16,11 @@ function doPost(e) {
     // App của chủ gửi khóa → trả số lượt truy cập và số người đã đăng nhập (mỗi email tính 1 lần). Người khác không có khóa nên không xem được.
     if (d.key) return reply(JSON.stringify(d.key === ownerKey() ? { users: countUsers(), opens: OLD_OPENS + Number(PropertiesService.getScriptProperties().getProperty('opens')) } : {}));
 
-    // Google kiểm tra chữ ký token → chặn người gửi email giả vào Sheet
-    const r = UrlFetchApp.fetch('https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(d.credential), { muteHttpExceptions: true });
-    if (r.getResponseCode() !== 200) return reply('invalid');
-    const t = JSON.parse(r.getContentText());
-    if (t.aud !== CLIENT_ID || String(t.email_verified) !== 'true') return reply('wrong app');
+    // Trang privacy.html: người dùng tự xóa dữ liệu. Chỉ xóa được email của chính mình vì phải có token Google
+    if (d.del) { const u = verify(d.del); return reply(u ? removeUser(u.email) : 'invalid'); }
+
+    const t = verify(d.credential);
+    if (!t) return reply('invalid');
 
     const sh = sheet();
     if (sh.getLastRow() === 0) sh.appendRow(['Thời gian', 'Email', 'Tên', 'Ngôn ngữ', 'Thiết bị']);
@@ -32,6 +32,26 @@ function doPost(e) {
 }
 
 function doGet() { return reply('{}'); } // mở link trực tiếp: không trả gì
+
+// Google kiểm tra chữ ký token → chặn người gửi email giả. Token sai hoặc của app khác → null
+function verify(token) {
+  const r = UrlFetchApp.fetch('https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(token), { muteHttpExceptions: true });
+  if (r.getResponseCode() !== 200) return null;
+  const t = JSON.parse(r.getContentText());
+  return t.aud === CLIENT_ID && t.email && String(t.email_verified) === 'true' ? t : null;
+}
+
+// Xóa mọi dòng có email này, từ dưới lên để số dòng không bị lệch. Khóa lại để 2 người xóa cùng lúc không xóa nhầm dòng
+function removeUser(email) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const sh = sheet(), n = sh.getLastRow() - 1, v = n > 0 ? sh.getRange(2, 2, n, 1).getValues() : [];
+    for (let i = n - 1; i >= 0; i--) if (String(v[i][0]).trim().toLowerCase() === email.toLowerCase()) sh.deleteRow(i + 2);
+    SpreadsheetApp.flush(); // ghi xong rồi mới mở khóa
+  } finally { lock.releaseLock(); }
+  return 'deleted';
+}
 
 function sheet() { return SpreadsheetApp.getActiveSpreadsheet().getSheets()[0]; }
 

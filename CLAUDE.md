@@ -25,6 +25,7 @@ App tra cứu COLREG 72 offline (PWA, HTML/JS thuần, không thư viện), ch�
 - `figures.js`: hình SVG tự vẽ. Không dùng hình có bản quyền.
 - `quiz.js`: câu hỏi luyện tình huống, hình chuyển động SVG chạy theo đáp án đã chọn. Giải thích phải dẫn đúng khoản luật trong `rules.js`.
 - `index.html`: giao diện, đăng nhập Google, nút Update, số người dùng và số lượt truy cập (chỉ chủ app thấy).
+- `privacy.html`: chính sách quyền riêng tư và nút xóa dữ liệu. App ghi thêm hay bớt dữ liệu gì thì phải sửa trang này cho đúng.
 - `status.json`: do GitHub Actions ghi mỗi tuần (`check_imo.py`), không sửa tay.
 - `apps-script.gs`: chỉ là bản sao. Mã thật chạy ở script.google.com, sửa ở đây không có tác dụng cho tới khi chủ app dán mã và triển khai phiên bản mới (giữ nguyên link cũ). Sửa file này thì phải nhắc chủ app làm bước đó.
 
