@@ -47,9 +47,19 @@ for (const q of QUIZ) {
 // Câu TSS, đáp án "giữ vết đi vuông góc": vết đi trên mặt đất phải đúng là vuông góc với tuyến
 const tss = QUIZ.find(q => q.id === 'tss'), track = QUIZ.run(tss, 1).tr[0];
 assert(Math.abs(track[track.length - 1][0] - track[Math.round((tss.ask + 1) / .05)][0]) < 1, 'Vết đi câu TSS không vuông góc');
+// Tàu cá Trung Quốc: đủ hai ngôn ngữ, đáp án hợp lệ, có nguồn, số trong hai bản trùng nhau, khoản luật dẫn chiếu có thật
+const { FISH } = require('./fish.js');
+for (const q of FISH) {
+  const t = q.q[0];
+  assert(q.a.length > 1 && q.a.length < 4 && q.a[q.ok] && q.s && [q.q, q.why, ...q.a].every(x => x.length === 2 && x[0] && x[1]), 'Câu tàu cá lỗi: ' + t);
+  const nums = s => (s.replace(/\bMay\b/g, '5').replace(/\bJune\b/g, '6').replace(/\bAugust\b/g, '8').replace(/\bSeptember\b/g, '9').match(/\d+(\.\d+)?/g) || []).sort().join(' ');
+  for (const x of [q.q, q.why, ...q.a]) assert.strictEqual(nums(x[1]), nums(x[0]), 'Số khác nhau ở câu tàu cá: ' + x[0]);
+  for (const m of q.why[0].matchAll(/Rule (\d+)(?:\(([a-z])\))?/g)) { const r = RULES.find(r => r.id === m[1]); assert(r && (!m[2] || r.p.some(p => p[0] === 1 && p[1] === m[2])), 'Dẫn sai khoản: ' + m[0]); }
+}
+assert.strictEqual(new Set(FISH.map(q => q.q[0])).size, FISH.length, 'Trùng câu tàu cá');
 // Phiên bản ở sw.js và index.html phải trùng nhau
 const v = (f, re) => fs.readFileSync(__dirname + '/' + f, 'utf8').match(re)[1];
 assert.strictEqual(v('sw.js', /VERSION = '([^']+)'/), v('index.html', /APP_VER = '([^']+)'/));
 // Trang xóa dữ liệu phải dùng đúng máy chủ và mã đăng nhập của app
 for (const k of [/GOOGLE_CLIENT_ID = '([^']+)'/, /LOG_URL = '([^']+)'/]) assert.strictEqual(v('privacy.html', k), v('index.html', k));
-console.log('OK:', RULES.length, 'mục,', RULES.reduce((n, r) => n + r.p.length, 0), 'khoản,', FIGS.length, 'hình,', QUIZ.length, 'tình huống');
+console.log('OK:', RULES.length, 'mục,', RULES.reduce((n, r) => n + r.p.length, 0), 'khoản,', FIGS.length, 'hình,', QUIZ.length, 'tình huống,', FISH.length, 'câu tàu cá');
