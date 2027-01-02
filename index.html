@@ -146,8 +146,8 @@
   #top{background:linear-gradient(var(--bg),transparent);border-bottom:0}
   #top > div,dialog,#gate .box{background:var(--sheen),var(--glass);border:1px solid var(--edge);border-radius:28px;box-shadow:var(--shine),var(--lift);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
   #top > div{padding:10px}
-  button,input,.chips>*,#homeBtn,.nav a{background:var(--fill);border-color:var(--edge);border-radius:22px;box-shadow:var(--shine)}
-  .nav a,.note{border-radius:18px}
+  button,input,.chips>*,#homeBtn,.nav a{background:var(--fill);border-color:var(--edge);border-radius:14px;box-shadow:var(--shine)}
+  .note{border-radius:18px}
   /* Ô gõ, ghi chú và bảng số: nền đặc để dễ đọc */
   #q{background:var(--card);box-shadow:none} body:not(.night) #q{border-color:var(--line,#64748B)} td,th{background:var(--card)}
   .list a,.res a,.p{border-radius:14px} .list a:hover,.list a[aria-current],.res a:hover,.p.hit,.p.say{background:var(--fill)}
@@ -162,7 +162,7 @@
   body{--ux-ease:cubic-bezier(.2,.8,.2,1);--ux-spring:cubic-bezier(.34,1.45,.64,1)}
   body:not(.night) :is(#top button,dialog button,.chips>*,#homeBtn,#favBtn){position:relative;isolation:isolate;border-color:transparent;background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.03) 55%,rgba(255,255,255,.1));
     box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -12px 20px -14px rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.16),0 3px 8px -4px rgba(0,0,0,.75)}
-  body:not(.night) :is(#top button,dialog button,.chips>*,#homeBtn,#favBtn)::before{content:"";position:absolute;z-index:-1;left:9%;right:9%;top:7%;height:42%;border-radius:999px;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0))}
+  body:not(.night) :is(#top button,dialog button,.chips>*,#homeBtn,#favBtn)::before{content:"";position:absolute;z-index:-1;left:9%;right:9%;top:7%;height:42%;border-radius:8px;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0))}
   @media (prefers-reduced-motion:no-preference){
     :is(#top button,dialog button,.chips>*,#homeBtn,#favBtn){transition:transform .55s var(--ux-spring)}
     :is(#top button,dialog button,.chips>*,#homeBtn,#favBtn):active{transform:scale(1.03,.92)}
@@ -212,7 +212,7 @@
 
   /* In ra giấy: nền trắng chữ đen, chỉ giữ nội dung luật và hình */
   /* Nút Luyện tình huống nổi hẳn: một hàng riêng, nền xanh; ban đêm chỉ viền để không chói mắt */
-  #side .chips>[href="#quiz"]{flex:1 0 100%;justify-content:center;gap:10px;min-height:54px;border-radius:27px;font-size:18px;font-weight:700;background:var(--pri,var(--accent))!important;color:var(--accent-fg);border-color:var(--pri,var(--accent))!important}
+  #side .chips>[href="#quiz"]{flex:1 0 100%;justify-content:center;gap:10px;min-height:54px;border-radius:14px;font-size:18px;font-weight:700;background:var(--pri,var(--accent))!important;color:var(--accent-fg);border-color:var(--pri,var(--accent))!important}
   #side .chips>[href="#quiz"]::after{content:"";order:-1;border:solid transparent;border-width:7px 0 7px 12px;border-left-color:currentColor}
   body.night #side .chips>[href="#quiz"]{background:var(--fill)!important;color:var(--accent);border-width:2px}
   @media print{
@@ -372,9 +372,10 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
 <script src="rules.js"></script>
 <script src="figures.js"></script>
 <script src="quiz.js"></script>
+<script src="fish.js"></script>
 <script>
 (() => {
-  const APP_VER = 'colreg-v27'; // luôn tăng cùng VERSION trong sw.js
+  const APP_VER = 'colreg-v28'; // luôn tăng cùng VERSION trong sw.js
   // Các nghị quyết sửa đổi đã nằm trong nội dung app. Cập nhật nội dung theo nghị quyết mới thì thêm số vào đây.
   const KNOWN = ['A.464(XII)', 'A.626(15)', 'A.678(16)', 'A.736(18)', 'A.910(22)', 'A.1004(25)', 'A.1085(28)'];
   const IMO_URL = 'https://www.imo.org/en/About/Conventions/Pages/COLREG.aspx';
@@ -454,7 +455,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
   const fig = f => `<figure>${f.draw(L).join('')}<figcaption><b>${L(...f.t)}</b><span>${L(...f.c)}</span></figcaption></figure>`;
   const item = (r, cur) => `<a href="#${r.id}" ${cur === r.id ? 'aria-current="page"' : ''}><b>${short(r.id)}</b><span${lang === 'both' ? ' lang="en"' : ''}>${lang === 'both' ? `${r.t[0]}<small lang="vi">${r.t[1]}</small>` : title(r)}</span></a>`;
   const QUICK = [['quiz', 'Practice situations', 'Luyện tình huống'], ['14', 'Head-on', 'Đối hướng'], ['15', 'Crossing', 'Cắt hướng'], ['13', 'Overtaking', 'Vượt'], ['18', 'Who gives way', 'Ai nhường ai'], ['19', 'Restricted visibility', 'Tầm nhìn hạn chế'], ['9', 'Narrow channel', 'Luồng hẹp'], ['10', 'TSS', 'Phân luồng TSS'], ['6', 'Safe speed', 'Tốc độ an toàn'],
-    ['figs', 'Lights and shapes', 'Đèn và dấu hiệu'], ['34', 'Whistle signals', 'Tín hiệu còi'], ['35', 'Fog signals', 'Âm hiệu sương mù'], ['A4', 'Distress', 'Cấp cứu']];
+    ['figs', 'Lights and shapes', 'Đèn và dấu hiệu'], ['34', 'Whistle signals', 'Tín hiệu còi'], ['35', 'Fog signals', 'Âm hiệu sương mù'], ['A4', 'Distress', 'Cấp cứu'], ['fish', 'Chinese fishing vessels', 'Tàu cá Trung Quốc']];
 
   function drawSide(cur) {
     const fv = favs().filter(i => byId[i]);
@@ -552,6 +553,23 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
     play(mine, done ? q.ask : 0, calm.matches);
     showBar(); scrollTo({ top: 0, behavior: 'instant' });
   }
+  /* ---------- Tàu cá Trung Quốc (fish.js) ----------
+     Câu hỏi chữ, không có hình. Kết quả chỉ giữ tới khi đóng app. */
+  let caught = [];
+  function drawFish(n) {
+    n = Math.min(Math.max(1, Math.floor(n)), FISH.length);
+    const q = FISH[n - 1], mine = caught[n], done = mine !== undefined, good = mine === q.ok, right = FISH.filter((x, i) => caught[i + 1] === x.ok).length, all = FISH.filter((x, i) => caught[i + 1] !== undefined).length;
+    $('view').innerHTML = `<h2>${L('Chinese fishing vessels', 'Tàu cá Trung Quốc')}</h2><p class="qn">${L('Question', 'Câu')} ${n}/${FISH.length} · ${L('Correct', 'Đúng')} ${right}/${all}</p>
+      <p class="note">${L('Advice of the China Maritime Safety Administration (China MSA), not COLREG text.', 'Khuyến cáo của Cục Hải sự Trung Quốc (China MSA), không phải nội dung COLREG.')}</p>
+      <div class="qq ${lang}">${both(q.q)}</div>
+      ${q.a.map((a, i) => `<button class="opt${done && i === q.ok ? ' ok' : done && i === mine ? ' no' : ''}" ${done ? 'disabled' : ''}><b>${done && i === q.ok ? '✓' : done && i === mine ? '✗' : 'ABC'[i]}</b><span class="${lang}">${a[0] === a[1] ? a[0] : both(a)}</span></button>`).join('')}
+      <div role="status">${done ? `<div class="note qw ${lang}" tabindex="-1"><b>${good ? L('Correct.', 'Đúng.') : L('Not correct.', 'Chưa đúng.')}</b>${both(q.why.map(hl))}<p><small>${L('Source', 'Nguồn')}: ${typeof q.s === 'string' ? q.s : q.s(L)}</small></p></div>` : ''}${all === FISH.length ? `<div class="note"><b>${L('Finished', 'Đã làm hết')}: ${right}/${all}.</b> <button id="fAgain">${L('Start again', 'Làm lại từ đầu')}</button></div>` : ''}</div>
+      <div class="nav">${n > 1 ? `<a href="#fish/${n - 1}"><small>${L('Previous', 'Trước')}</small>${L('Question', 'Câu')} ${n - 1}</a>` : '<span style="flex:1"></span>'}${n < FISH.length ? `<a href="#fish/${n + 1}"><small>${L('Next', 'Sau')}</small>${L('Question', 'Câu')} ${n + 1}</a>` : '<span style="flex:1"></span>'}</div>
+      <p class="note">${L('MSA 2023: Guideline for the Prevention of Collision between Merchant Vessels and Fishing Vessels in Coastal Waters of China. MSA 2025: safety notice of 6 September 2025. MSA 2026: Notice on Strengthening the Prevention of Collisions. Always check the latest notice.', 'MSA 2023: Hướng dẫn phòng ngừa đâm va giữa tàu buôn và tàu cá ở vùng biển ven bờ Trung Quốc. MSA 2025: thông báo an toàn ngày 6/9/2025. MSA 2026: Thông báo tăng cường phòng ngừa đâm va. Luôn kiểm tra thông báo mới nhất.')}</p>`;
+    $('view').querySelectorAll('.opt').forEach((b, i) => { b.onclick = () => { caught[n] = i; drawFish(n); const e = $('view').querySelector('.qw'); e.focus({ preventScroll: true }); e.scrollIntoView({ block: 'nearest', behavior: 'instant' }); }; });
+    if ($('fAgain')) $('fAgain').onclick = () => { caught = []; if (n === 1) { drawFish(1); toView(true); } else location.hash = 'fish/1'; };
+    showBar(); if (!done) scrollTo({ top: 0, behavior: 'instant' });
+  }
   function drawResults(q) {
     const s = search(q);
     if (s.rule) { terms = []; const [id, ...k] = s.rule.split('/'); drawSide(id); return drawRule(id, k.join('/')); }
@@ -595,6 +613,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
     drawSide(id);
     if (id === 'figs') drawFigs();
     else if (id === 'quiz') { terms = []; drawQuiz(+k[0] || 1); }
+    else if (id === 'fish') { terms = []; drawFish(+k[0] || 1); }
     else if (byId[id]) drawRule(id, k.join('/'));
     else { terms = []; drawFigs(); } // màn hình rộng: trang đầu hiện bộ hình ở cột phải
   }

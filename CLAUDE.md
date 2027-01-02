@@ -22,6 +22,7 @@ App tra cứu COLREG 72 offline (PWA, HTML/JS thuần), chạy tại https://lak
 ## Lưu ý từng file
 - `rules.js`: tiếng Anh là bản chuẩn, không sửa câu chữ nếu không có văn bản IMO để đối chiếu.
 - `figures.js`, `quiz.js`: hình SVG tự vẽ, không dùng hình có bản quyền. Giải thích trong `quiz.js` phải dẫn đúng khoản luật.
+- `fish.js`: khuyến cáo của China MSA, không phải COLREG. Câu nào cũng phải có nguồn; ngày cấm đánh bắt ghi rõ năm.
 - `privacy.html`: app ghi thêm hay bớt dữ liệu gì thì sửa trang này cho đúng.
 - `status.json`: GitHub Actions ghi mỗi tuần, không sửa tay.
 - `apps-script.gs`: bản sao. Sửa thì nhắc chủ app dán vào script.google.com và triển khai phiên bản mới, giữ nguyên link cũ.
