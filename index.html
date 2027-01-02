@@ -568,7 +568,7 @@ addEventListener('online', () => { if (document.body.classList.contains('locked'
       <p class="note">${L('MSA 2023: Guideline for the Prevention of Collision between Merchant Vessels and Fishing Vessels in Coastal Waters of China. MSA 2025: safety notice of 6 September 2025. MSA 2026: Notice on Strengthening the Prevention of Collisions. Always check the latest notice.', 'MSA 2023: Hướng dẫn phòng ngừa đâm va giữa tàu buôn và tàu cá ở vùng biển ven bờ Trung Quốc. MSA 2025: thông báo an toàn ngày 6/9/2025. MSA 2026: Thông báo tăng cường phòng ngừa đâm va. Luôn kiểm tra thông báo mới nhất.')}</p>`;
     $('view').querySelectorAll('.opt').forEach((b, i) => { b.onclick = () => { caught[n] = i; drawFish(n); const e = $('view').querySelector('.qw'); e.focus({ preventScroll: true }); e.scrollIntoView({ block: 'nearest', behavior: 'instant' }); }; });
     if ($('fAgain')) $('fAgain').onclick = () => { caught = []; if (n === 1) { drawFish(1); toView(true); } else location.hash = 'fish/1'; };
-    showBar(); if (!done) scrollTo({ top: 0, behavior: 'instant' });
+    showBar(); scrollTo({ top: 0, behavior: 'instant' });
   }
   function drawResults(q) {
     const s = search(q);

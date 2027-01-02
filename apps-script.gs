@@ -6,6 +6,8 @@ const OWNER = '11efa95936cd3f2b2821348c68d6236cf953e54af2790244a3f3e431c7590e8d'
 // Lượt có trước khi app biết đếm (v12, 17:50 ngày 24/12/2026): 20 lượt đăng nhập trong Sheet, trừ 2 lượt gửi thử.
 // Đăng nhập sau mốc này đã nằm trong số đếm 'opens' nên không cộng thêm từ Sheet, tránh tính 2 lần.
 const OLD_OPENS = 20 - 2;
+// Mỗi ngày (giờ UTC) cộng tối đa chừng này lượt, để người ngoài gửi số giả không làm tổng tăng vọt. Phải từ 500 trở lên
+const DAY_MAX = 1000;
 
 function doPost(e) {
   try {
@@ -69,12 +71,16 @@ function addOpens(n, id) {
   const lock = LockService.getScriptLock(), p = PropertiesService.getScriptProperties();
   lock.waitLock(10000);
   try {
-    const save = { opens: String(Number(p.getProperty('opens')) + Math.min(n, 500)) };
+    const save = {};
     if (/^[a-z0-9]{1,8}$/.test(id)) {
       const k = 'ids_' + String(id)[0], ids = (p.getProperty(k) || '').split(',');
       if (ids.concat((p.getProperty('ids') || '').split(',')).includes(id)) return 'ok'; // 'ids': mã đã nhớ trước khi chia ngăn
       save[k] = ids.concat(id).slice(-900).join(',');
     }
+    const add = Math.min(n, 500), today = new Date().toISOString().slice(0, 10), [day, sum] = (p.getProperty('day') || '').split(' '), used = day === today ? Number(sum) : 0;
+    if (used + add > DAY_MAX) return 'later'; // không phải "ok" nên app giữ lại, lần sau gửi tiếp
+    save.day = today + ' ' + (used + add);
+    save.opens = String(Number(p.getProperty('opens')) + add);
     p.setProperties(save);
   } finally { lock.releaseLock(); }
   return 'ok';
