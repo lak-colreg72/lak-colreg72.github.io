@@ -12,7 +12,7 @@ Các đoạn mã của tác giả khác trong `index.html` theo giấy phép c�
 
 ## Câu hỏi tàu cá Trung Quốc (`fish.js`)
 
-Chọn lọc và viết lại từ bộ câu hỏi trong app FX-8586 Marine Navigator. Từng câu đã đối chiếu với:
+Chọn lọc và viết lại từ bộ câu hỏi trong app FX-8586 Marine Navigator, do chủ app này cùng làm; đồng tác giả đã đồng ý cho dùng. Từng câu đã đối chiếu với:
 
 - MSA 2023: [Guideline for the Prevention of Collision between Merchant Vessels and Fishing Vessels in Coastal Waters of China](https://xxgk.mot.gov.cn/jigou/haishi/202309/t20230922_3924257.html), China MSA, 22/9/2023.
 - MSA 2025: [Thông báo của China MSA ngày 6/9/2025](https://m.thepaper.cn/newsDetail_forward_31553510).
